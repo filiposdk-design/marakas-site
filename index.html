@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- preview only: remove at launch -->
+<title>Γιώργος Μάρακας · Ασφαλιστικός & Χρηματοοικονομικός Σύμβουλος</title>
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700&family=Noto+Serif+Display:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.4/dist/lenis.css">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          night: '#0D1A2B', navy: '#193B57', ivory: '#F4F1EA', paper: '#FBFAF6', ink: '#121B28',
+          mute: '#566173', line: '#E2DCD0', brass: '#B8914A', brassink: '#86672A', gold: '#D9B66F', sage: '#2F6B4F'
+        },
+        fontFamily: {
+          serif: ['"Noto Serif Display"', 'Georgia', 'serif'],
+          sans: ['Commissioner', 'system-ui', 'sans-serif']
+        },
+        maxWidth: { site: '1320px' }
+      }
+    }
+  };
+</script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<style>
+  :root {
+    --night:#0D1A2B; --navy:#193B57; --ivory:#F4F1EA; --paper:#FBFAF6; --ink:#121B28; --mute:#566173;
+    --line:#E2DCD0; --line-dark:rgba(244,241,234,.12); --brass:#B8914A; --brass-ink:#86672A; --gold:#D9B66F; --sage:#2F6B4F;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  html { overflow-x:clip; -webkit-text-size-adjust:100%; }
+  body { overflow-x:clip; background:var(--ivory); color:var(--ink); font-family:Commissioner,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection { background:var(--gold); color:var(--night); }
+  section[id] { scroll-margin-top:84px; }
+  .grid > * { min-width:0; }
+  .tnum { font-variant-numeric:tabular-nums; }
+  .serif { font-family:"Noto Serif Display",Georgia,serif; }
+  .display { font-family:"Noto Serif Display",Georgia,serif; font-weight:300; letter-spacing:-0.03em; line-height:.98; }
+  .display em { font-style:italic; font-weight:300; color:var(--gold); }
+  .on-light .display em { color:var(--navy); }
+  .eyebrow { display:inline-flex; align-items:center; gap:.75rem; font-size:12px; letter-spacing:.18em; font-weight:600; text-transform:uppercase; color:var(--brass-ink); }
+  .eyebrow::before { content:""; width:28px; height:1px; background:currentColor; opacity:.7; }
+  .on-dark .eyebrow { color:var(--gold); }
+  .outline-text { color:transparent; -webkit-text-stroke:1px rgba(244,241,234,.28); }
+  :focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:10px; }
+  .on-light :focus-visible { outline-color:var(--navy); }
+
+  /* Film grain */
+  body::after { content:""; position:fixed; inset:-50%; z-index:90; pointer-events:none; opacity:.045;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+  /* Buttons */
+  .btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:52px; padding:0 1.6rem; border-radius:999px; font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; isolation:isolate; transition:color .45s var(--ease), border-color .45s var(--ease); }
+  .btn::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; transform:translateY(101%); transition:transform .55s var(--ease); }
+  .btn:hover::before { transform:none; }
+  .btn-gold { background:var(--gold); color:var(--night); }
+  .btn-gold::before { background:var(--ivory); }
+  .btn-ivory { background:var(--ivory); color:var(--night); }
+  .btn-ivory::before { background:var(--gold); }
+  .btn-navy { background:var(--navy); color:var(--ivory); }
+  .btn-navy::before { background:var(--night); }
+  .btn-line { border:1px solid rgba(244,241,234,.28); color:var(--ivory); }
+  .btn-line::before { background:var(--ivory); }
+  .btn-line:hover { color:var(--night); }
+  .btn-line-dark { border:1px solid var(--line); color:var(--ink); background:var(--paper); }
+  .btn-line-dark::before { background:var(--night); }
+  .btn-line-dark:hover { color:var(--ivory); border-color:var(--night); }
+
+  /* Preloader */
+  #preloader { position:fixed; inset:0; z-index:200; background:var(--night); display:grid; place-items:center; animation:plFallback .6s var(--ease) 3.2s forwards; }
+  @keyframes plFallback { to { opacity:0; visibility:hidden; } }
+  #preloader .pl-mark { width:84px; clip-path:inset(100% 0 0 0); animation:plMark 1.1s var(--ease) .15s forwards; }
+  @keyframes plMark { to { clip-path:inset(0 0 0 0); } }
+  #preloader .pl-word { width:min(240px,60vw); opacity:0; filter:brightness(0) invert(.95); animation:plWord .8s var(--ease) .7s forwards; }
+  @keyframes plWord { to { opacity:.9; } }
+  #preloader .pl-bar { width:min(240px,60vw); height:1px; background:rgba(244,241,234,.15); overflow:hidden; }
+  #preloader .pl-bar i { display:block; height:100%; background:var(--gold); transform-origin:left; transform:scaleX(0); animation:plBar 1.4s var(--ease) .2s forwards; }
+  @keyframes plBar { to { transform:scaleX(1); } }
+
+  /* Header */
+  #site-header { transition:background-color .5s var(--ease), border-color .5s var(--ease), transform .5s var(--ease), color .5s var(--ease); border-bottom:1px solid transparent; color:var(--ivory); }
+  #site-header.is-scrolled { background:rgba(13,26,43,.78); backdrop-filter:saturate(1.3) blur(16px); -webkit-backdrop-filter:saturate(1.3) blur(16px); border-color:var(--line-dark); }
+  #site-header.is-hidden { transform:translateY(-100%); }
+  #site-header nav a { position:relative; }
+  #site-header nav a::after { content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:right; transition:transform .5s var(--ease); }
+  #site-header nav a:hover::after { transform:scaleX(1); transform-origin:left; }
+  #mobile-menu { clip-path:inset(0 0 100% 0); transition:clip-path .7s var(--ease); }
+  #mobile-menu.is-open { clip-path:inset(0 0 0 0); }
+  #progress { transform-origin:left; transform:scaleX(0); }
+
+  /* Hero */
+  .hero-bg { background:radial-gradient(60% 70% at 78% 30%, rgba(25,59,87,.85), transparent 70%), radial-gradient(40% 40% at 80% 35%, rgba(217,182,111,.10), transparent 70%), var(--night); }
+  .seal-ring { animation:spin 38s linear infinite; transform-origin:50% 50%; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .pill { display:inline-flex; align-items:center; gap:.55rem; min-height:48px; padding:0 1.15rem; border:1px solid rgba(244,241,234,.2); border-radius:999px; font-weight:500; font-size:15px; color:var(--ivory); background:rgba(244,241,234,.03); transition:background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease); }
+  .pill:hover { background:var(--ivory); color:var(--night); border-color:var(--ivory); }
+  .pill svg { width:17px; height:17px; }
+  .scroll-cue i { display:block; width:1px; height:56px; background:linear-gradient(to bottom, transparent, var(--gold)); animation:cue 2.2s var(--ease) infinite; transform-origin:top; }
+  @keyframes cue { 0% { transform:scaleY(0); } 50% { transform:scaleY(1); transform-origin:top; } 51% { transform-origin:bottom; } 100% { transform:scaleY(0); transform-origin:bottom; } }
+
+  /* Layers (coverage) */
+  .ring { fill:none; stroke:var(--line); stroke-width:1; transition:stroke .6s var(--ease), stroke-width .6s var(--ease); }
+  .ring.is-active { stroke:var(--brass); stroke-width:2; }
+  .ring-label { font-family:Commissioner,sans-serif; font-size:11px; letter-spacing:.22em; font-weight:600; fill:#9AA1AC; text-transform:uppercase; transition:fill .6s var(--ease); }
+  .ring-label.is-active { fill:var(--brass-ink); }
+  .rings-rot { animation:spin 90s linear infinite; transform-origin:300px 300px; }
+  .chapter-list.is-pinned { position:relative; height:100%; }
+  .chapter-list.is-pinned .chapter { position:absolute; inset:0; opacity:0; visibility:hidden; transform:translateY(28px); transition:opacity .7s var(--ease), transform .8s var(--ease), visibility 0s .7s; }
+  .chapter-list.is-pinned .chapter.is-active { opacity:1; visibility:visible; transform:none; transition:opacity .7s var(--ease) .1s, transform .8s var(--ease) .1s, visibility 0s; }
+  .chip-num { font-family:"Noto Serif Display",serif; font-style:italic; color:var(--brass); }
+
+  /* Horizontal process */
+  .h-card { background:rgba(244,241,234,.035); border:1px solid var(--line-dark); border-radius:28px; }
+
+  /* Claims line */
+  #claims-line { transform-origin:top; }
+
+  /* Wizard */
+  .wz-opt { position:relative; display:flex; align-items:center; gap:.8rem; width:100%; min-height:56px; padding:.85rem 1rem; text-align:left; border:1px solid rgba(244,241,234,.16); background:rgba(244,241,234,.03); border-radius:16px; color:var(--ivory); font-weight:500; font-size:15px; transition:border-color .3s var(--ease), background-color .3s var(--ease); }
+  .wz-opt:hover { border-color:rgba(217,182,111,.6); }
+  .wz-opt[aria-pressed="true"] { border-color:var(--gold); background:rgba(217,182,111,.10); }
+  .wz-opt .wz-check { margin-left:auto; width:22px; height:22px; border-radius:999px; border:1px solid rgba(244,241,234,.25); display:grid; place-items:center; flex-shrink:0; transition:all .3s var(--ease); }
+  .wz-opt[aria-pressed="true"] .wz-check { background:var(--gold); border-color:var(--gold); color:var(--night); }
+  .wz-opt .wz-check svg { width:14px; height:14px; opacity:0; }
+  .wz-opt[aria-pressed="true"] .wz-check svg { opacity:1; }
+  .wz-card { display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; min-height:124px; padding:1.1rem; }
+  .wz-card .wz-icon { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:rgba(217,182,111,.12); color:var(--gold); margin-bottom:.35rem; }
+  .wz-card .wz-icon svg { width:20px; height:20px; }
+  .wz-card .wz-check { position:absolute; top:12px; right:12px; }
+  .wz-field { width:100%; min-height:52px; padding:0 1rem; border-radius:12px; background:rgba(244,241,234,.04); border:1px solid rgba(244,241,234,.18); color:var(--ivory); font-size:16px; transition:border-color .3s var(--ease); }
+  textarea.wz-field { padding:.85rem 1rem; min-height:92px; resize:vertical; }
+  .wz-field::placeholder { color:rgba(244,241,234,.45); }
+  .wz-field:focus { outline:none; border-color:var(--gold); }
+  .wz-field[aria-invalid="true"] { border-color:#F0A391; }
+  .wz-err { color:#F5B5A6; font-size:13px; margin-top:.4rem; }
+  .chip { min-height:44px; padding:0 1rem; border-radius:999px; border:1px solid rgba(244,241,234,.18); color:var(--ivory); font-size:14px; font-weight:500; transition:all .3s var(--ease); }
+  .chip[aria-checked="true"] { border-color:var(--gold); background:rgba(217,182,111,.12); color:var(--gold); }
+  #wz-progress-fill { transition:width .7s var(--ease); }
+  @keyframes wzIn { from { opacity:0; transform:translateX(var(--dir,24px)); } to { opacity:1; transform:none; } }
+  .wz-in { animation:wzIn .55s var(--ease) both; }
+  @keyframes pop { 0% { transform:scale(.6); opacity:0; } 60% { transform:scale(1.08); opacity:1; } 100% { transform:scale(1); } }
+  .pop { animation:pop .6s var(--ease) both; }
+
+  /* Portrait */
+  .portrait { position:relative; overflow:hidden; border-radius:999px 999px 28px 28px; aspect-ratio:4/5; background:radial-gradient(70% 60% at 50% 35%, #214A6D, var(--night) 75%); }
+  .portrait-fallback { position:absolute; inset:0; display:grid; place-items:center; }
+  .portrait-fallback::before { content:""; position:absolute; inset:16px; border:1px solid rgba(217,182,111,.35); border-radius:999px 999px 18px 18px; }
+  .portrait img.photo { position:absolute; inset:-6% 0; width:100%; height:112%; object-fit:cover; }
+
+  /* Signature */
+  #signature path { stroke-dasharray:var(--len,1200); stroke-dashoffset:var(--len,1200); transition:stroke-dashoffset 2.6s var(--ease) .2s; }
+  #signature.is-in path { stroke-dashoffset:0; }
+
+  /* FAQ */
+  .acc-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s var(--ease); }
+  .acc-panel > div { overflow:hidden; }
+  .acc.is-open .acc-panel { grid-template-rows:1fr; }
+  .acc .acc-icon { transition:transform .5s var(--ease), background-color .4s, color .4s; }
+  .acc.is-open .acc-icon { transform:rotate(45deg); background:var(--night); color:var(--ivory); }
+
+  /* Cursor */
+  #cursor { position:fixed; left:0; top:0; z-index:150; pointer-events:none; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:999px; background:var(--gold); mix-blend-mode:difference; transition:width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), opacity .3s; opacity:0; }
+  #cursor.is-hover { width:54px; height:54px; margin:-27px 0 0 -27px; }
+  @media (hover:none), (pointer:coarse) { #cursor { display:none; } }
+
+  #thumb-bar { transition:transform .5s var(--ease); padding-bottom:env(safe-area-inset-bottom); }
+  #thumb-bar.is-hidden { transform:translateY(110%); }
+  #toast { transition:opacity .3s var(--ease), transform .4s var(--ease); }
+  #toast.is-hidden { opacity:0; transform:translate(-50%,12px); pointer-events:none; }
+  .snap-row { scrollbar-width:none; } .snap-row::-webkit-scrollbar { display:none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    #preloader { display:none; }
+  }
+</style>
+</head>
+<body class="pb-[72px] md:pb-0">
+
+<!-- ============ PRELOADER (client logo) ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="flex flex-col items-center gap-6">
+    <img class="pl-mark" src="assets/logo-mark-light.png" alt="" width="278" height="354">
+    <img class="pl-word" src="assets/logo-wordmark.png" alt="" width="829" height="136">
+    <div class="pl-bar"><i></i></div>
+  </div>
+</div>
+
+<div id="cursor" aria-hidden="true"></div>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[210] btn btn-gold">Μετάβαση στο περιεχόμενο</a>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed inset-x-0 top-0 z-[100]">
+  <div id="progress" class="absolute left-0 right-0 bottom-[-1px] h-px bg-gold"></div>
+  <div class="max-w-site mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 min-h-[44px] shrink-0" aria-label="Γιώργος Μάρακας, αρχή σελίδας" data-cursor>
+      <img src="assets/logo-mark-light.png" alt="" width="278" height="354" class="h-10 w-auto">
+      <span class="leading-tight whitespace-nowrap">
+        <span class="block serif text-[19px] tracking-tight">Γιώργος Μάρακας</span>
+        <span class="hidden sm:block text-[10px] tracking-[.2em] uppercase text-ivory/60 font-semibold">Insurance &amp; Financial Agent</span>
+      </span>
+    </a>
+    <nav class="hidden xl:flex items-center gap-9 text-[14px] font-medium whitespace-nowrap" aria-label="Κύρια πλοήγηση">
+      <a href="#kalypseis" data-cursor>Καλύψεις</a>
+      <a href="#pos-douleuo" data-cursor>Πώς δουλεύω</a>
+      <a href="#apozimioseis" data-cursor>Αποζημιώσεις</a>
+      <a href="#symvoulos" data-cursor>Ο σύμβουλος</a>
+      <a href="#erotiseis" data-cursor>Ερωτήσεις</a>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <a href="tel:+306984588774" class="hidden md:inline-flex btn btn-line !min-h-[44px] tnum" data-cursor><i data-lucide="phone" class="w-4 h-4"></i>6984 588 774</a>
+      <a href="#prosfora" class="hidden md:inline-flex btn btn-gold !min-h-[44px]" data-cursor data-magnetic>Ζητήστε σύγκριση</a>
+      <button id="menu-btn" type="button" class="xl:hidden shrink-0 w-11 h-11 grid place-items-center rounded-full border border-white/25" aria-expanded="false" aria-controls="mobile-menu" aria-label="Άνοιγμα μενού">
+        <i data-lucide="menu" class="w-[18px] h-[18px]"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden absolute inset-x-0 top-0 -z-10 bg-night min-h-[100svh] pt-[96px]">
+    <nav class="px-5 sm:px-8 flex flex-col" aria-label="Μενού κινητού">
+      <a href="#kalypseis" class="py-4 serif text-[34px] border-b border-white/10">Καλύψεις</a>
+      <a href="#pos-douleuo" class="py-4 serif text-[34px] border-b border-white/10">Πώς δουλεύω</a>
+      <a href="#apozimioseis" class="py-4 serif text-[34px] border-b border-white/10">Αποζημιώσεις</a>
+      <a href="#symvoulos" class="py-4 serif text-[34px] border-b border-white/10">Ο σύμβουλος</a>
+      <a href="#erotiseis" class="py-4 serif text-[34px] border-b border-white/10">Ερωτήσεις</a>
+      <a href="#prosfora" class="btn btn-gold mt-8">Ζητήστε σύγκριση</a>
+      <a href="tel:+306984588774" class="btn btn-line mt-3 tnum"><i data-lucide="phone" class="w-4 h-4"></i>6984 588 774</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 01 · HERO ============ -->
+<section id="top" class="on-dark relative hero-bg text-ivory min-h-[100svh] overflow-hidden flex flex-col">
+  <img id="hero-ghost" src="assets/logo-mark-light.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-[18vw] top-1/2 -translate-y-1/2 h-[130vh] w-auto opacity-[.035]">
+  <div class="relative flex-1 max-w-site w-full mx-auto px-5 sm:px-8 pt-[124px] lg:pt-[150px] pb-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+    <div class="lg:col-span-8">
+      <p class="eyebrow hero-in">Ασφαλιστικος &amp; Χρηματοοικονομικος Συμβουλος · Αθηνα</p>
+      <h1 id="hero-title" class="display mt-7 text-[clamp(3rem,8.4vw,8.4rem)]">Ένας άνθρωπος για <em>όλα</em> τα συμβόλαιά σας.</h1>
+      <p class="hero-in mt-8 text-[17px] sm:text-[19px] leading-[1.6] text-ivory/75 max-w-[40rem] font-light">Υγεία, ζωή, όχημα, σπίτι, σύνταξη, επιχείρηση. Συγκρίνω προγράμματα από πολλές ασφαλιστικές, σας εξηγώ σε απλά ελληνικά τι ακριβώς πληρώνετε, και είμαι εγώ που σηκώνω το τηλέφωνο την ημέρα της ζημιάς.</p>
+      <div class="hero-in mt-10">
+        <p class="text-[13px] tracking-[.14em] uppercase text-ivory/55 font-semibold" id="qs-label">Τι θελετε να ασφαλισετε;</p>
+        <div class="mt-4 flex flex-wrap gap-2.5" role="group" aria-labelledby="qs-label">
+          <button type="button" class="pill" data-start="oxima" data-cursor><i data-lucide="car"></i>Όχημα</button>
+          <button type="button" class="pill" data-start="katoikia" data-cursor><i data-lucide="house"></i>Κατοικία</button>
+          <button type="button" class="pill" data-start="ygeia" data-cursor><i data-lucide="heart-pulse"></i>Υγεία</button>
+          <button type="button" class="pill" data-start="zoi" data-cursor><i data-lucide="heart-handshake"></i>Ζωή</button>
+          <button type="button" class="pill" data-start="syntaxi" data-cursor><i data-lucide="piggy-bank"></i>Σύνταξη</button>
+          <button type="button" class="pill" data-start="epixeirisi" data-cursor><i data-lucide="briefcase-business"></i>Επιχείρηση</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seal: client logo inside a rotating ring -->
+    <div class="lg:col-span-4 flex justify-center lg:justify-end hero-in">
+      <div id="seal" class="relative w-[min(66vw,360px)] aspect-square">
+        <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full" aria-hidden="true">
+          <defs><path id="seal-path" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/></defs>
+          <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(244,241,234,.12)"/>
+          <circle cx="200" cy="200" r="140" fill="rgba(13,26,43,.55)" stroke="rgba(217,182,111,.35)"/>
+          <g class="seal-ring">
+            <text font-family="Commissioner, sans-serif" font-size="14.5" font-weight="600" letter-spacing="5.2" fill="rgba(244,241,234,.7)">
+              <textPath href="#seal-path">ΥΓΕΙΑ · ΖΩΗ · ΟΧΗΜΑ · ΚΑΤΟΙΚΙΑ · ΣΥΝΤΑΞΗ · ΕΠΙΧΕΙΡΗΣΗ · </textPath>
+            </text>
+          </g>
+        </svg>
+        <img id="seal-mark" src="assets/logo-mark-light.png" alt="Λογότυπο Γιώργου Μάρακα" width="278" height="354" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[30%] h-auto drop-shadow-[0_20px_40px_rgba(0,0,0,.35)]">
+      </div>
+    </div>
+  </div>
+
+  <div class="relative max-w-site w-full mx-auto px-5 sm:px-8 pb-8 flex items-end justify-between gap-6 hero-in">
+    <p class="text-[13px] leading-relaxed text-ivory/60 max-w-[34rem] flex gap-2.5"><i data-lucide="badge-check" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i><span>Μέσω Protect Insurance Consultants · ανεξάρτητη ασφαλιστική διαμεσολάβηση από το 2009<span data-cfg="registry" data-tpl=" · Αρ. Μητρώου {v}"></span></span></p>
+    <div class="scroll-cue hidden md:flex flex-col items-center gap-3 text-[11px] tracking-[.2em] uppercase text-ivory/50"><span>Κυλιση</span><i></i></div>
+  </div>
+</section>
+
+<!-- ============ 02 · MARQUEE ============ -->
+<section aria-label="Κλάδοι ασφάλισης" class="bg-night border-t border-white/10 py-8 lg:py-10 overflow-hidden">
+  <div id="marquee" class="flex w-max whitespace-nowrap serif font-light text-[clamp(3rem,9vw,8rem)] leading-none tracking-tight" aria-hidden="true">
+    <div class="marquee-chunk flex items-center gap-10 pr-10">
+      <span class="text-ivory">Υγεία</span><span class="text-gold text-[.4em]">✦</span><span class="outline-text italic">Ζωή</span><span class="text-gold text-[.4em]">✦</span><span class="text-ivory">Όχημα</span><span class="text-gold text-[.4em]">✦</span><span class="outline-text italic">Κατοικία</span><span class="text-gold text-[.4em]">✦</span><span class="text-ivory">Σύνταξη</span><span class="text-gold text-[.4em]">✦</span><span class="outline-text italic">Επιχείρηση</span><span class="text-gold text-[.4em]">✦</span>
+    </div>
+    <div class="marquee-chunk flex items-center gap-10 pr-10">
+      <span class="text-ivory">Υγεία</span><span class="text-gold text-[.4em]">✦</span><span class="outline-text italic">Ζωή</span><span class="text-gold text-[.4em]">✦</span><span class="text-ivory">Όχημα</span><span class="text-gold text-[.4em]">✦</span><span class="outline-text italic">Κατοικία</span><span class="text-gold text-[.4em]">✦</span><span class="text-ivory">Σύνταξη</span><span class="text-gold text-[.4em]">✦</span><span class="outline-text italic">Επιχείρηση</span><span class="text-gold text-[.4em]">✦</span>
+    </div>
+  </div>
+  <p class="sr-only">Υγεία, Ζωή, Όχημα, Κατοικία, Σύνταξη, Επιχείρηση</p>
+</section>
+
+<!-- ============ 03 · MANIFESTO ============ -->
+<section class="on-light bg-ivory py-28 lg:py-44">
+  <div class="max-w-[1100px] mx-auto px-5 sm:px-8">
+    <p class="eyebrow">Το προβλημα που λυνω</p>
+    <p id="manifesto" class="serif font-light mt-10 text-[clamp(1.9rem,4vw,3.6rem)] leading-[1.18] tracking-[-0.02em] text-night">Τα περισσότερα συμβόλαια διαβάζονται για πρώτη φορά την ημέρα της ζημιάς. Τότε είναι αργά για να μάθετε τι εξαιρείται, ποια είναι η απαλλαγή, ποιος σηκώνει το τηλέφωνο. Η δουλειά μου είναι να τα ξέρετε από πριν, και να είμαι εγώ στην άλλη άκρη της γραμμής.</p>
+    <div class="mt-14 flex flex-wrap items-center gap-6">
+      <img src="assets/logo-mark.png" alt="" aria-hidden="true" width="278" height="354" class="h-14 w-auto">
+      <div>
+        <p class="serif text-[22px] text-night">Γιώργος Μάρακας</p>
+        <p class="text-[13px] text-mute">Ασφαλιστικός &amp; Χρηματοοικονομικός Σύμβουλος</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · COVERAGE LAYERS (pinned storytelling) ============ -->
+<section id="kalypseis" class="on-light bg-paper border-t border-line">
+  <div id="layers" class="lg:h-[100svh] max-w-site mx-auto px-5 sm:px-8 py-24 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-center">
+    <div class="lg:col-span-6 flex flex-col lg:h-[78svh] lg:justify-between">
+      <div>
+        <p class="eyebrow">Καλυψεις</p>
+        <h2 class="display mt-6 text-[clamp(2.4rem,5vw,4.6rem)] text-night">Έξι κλάδοι. <em>Ένας</em> άνθρωπος.</h2>
+        <div class="hidden lg:flex items-center gap-4 mt-8">
+          <span class="serif text-[15px] tnum text-night"><span id="layer-idx">01</span> <span class="text-mute">/ 06</span></span>
+          <span class="flex-1 max-w-[220px] h-px bg-line relative overflow-hidden"><i id="layer-bar" class="absolute inset-0 bg-brass origin-left scale-x-0 block"></i></span>
+        </div>
+      </div>
+      <div id="chapters" class="chapter-list mt-10 lg:mt-0 lg:flex-1 lg:max-h-[440px] space-y-6 lg:space-y-0"></div>
+    </div>
+    <div class="hidden lg:flex lg:col-span-6 justify-center">
+      <div class="relative w-[min(100%,560px)] aspect-square">
+        <svg id="rings" viewBox="0 0 600 600" class="absolute inset-0 w-full h-full" aria-hidden="true"></svg>
+        <img src="assets/logo-mark.png" alt="" aria-hidden="true" width="278" height="354" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[24%] h-auto">
+      </div>
+    </div>
+  </div>
+  <p class="max-w-site mx-auto px-5 sm:px-8 pb-10 lg:-mt-14 relative text-[12px] text-mute">Τα σενάρια είναι ενδεικτικά. Ποσά, όρια και όροι διαφέρουν ανά εταιρεία και πρόγραμμα.</p>
+</section>
+
+<!-- ============ 05 · HOW I WORK (horizontal) ============ -->
+<section id="pos-douleuo" class="on-dark bg-night text-ivory overflow-hidden">
+  <div id="h-wrap" class="lg:h-[100svh] flex flex-col justify-center py-24 lg:py-0">
+    <div class="max-w-site w-full mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div>
+        <p class="eyebrow">Πως δουλευω</p>
+        <h2 class="display mt-6 text-[clamp(2.4rem,5vw,4.6rem)]">Online αγοράζετε ένα συμβόλαιο.<br class="hidden md:block"> Από εμένα, κι <em>έναν άνθρωπο</em>.</h2>
+      </div>
+      <p class="hidden lg:block text-[13px] tracking-[.16em] uppercase text-ivory/50 pb-3">Συνεχιστε την κυλιση →</p>
+    </div>
+    <div id="h-track" class="mt-14 flex flex-col lg:flex-row gap-5 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-1320px)/2+2rem))] lg:pr-[10vw] lg:w-max">
+      <article class="h-card p-8 lg:p-10 lg:w-[420px] lg:h-[440px] flex flex-col">
+        <span class="serif italic text-gold text-[64px] leading-none tnum">01</span>
+        <h3 class="serif text-[32px] mt-auto">Ακούω.</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ivory/70">Πριν από οποιαδήποτε προσφορά, μαθαίνω τι έχετε ήδη, τι σας απασχολεί και τι αντέχει ο προϋπολογισμός σας.</p>
+      </article>
+      <article class="h-card p-8 lg:p-10 lg:w-[420px] lg:h-[440px] flex flex-col">
+        <span class="serif italic text-gold text-[64px] leading-none tnum">02</span>
+        <h3 class="serif text-[32px] mt-auto">Συγκρίνω.</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ivory/70">Προγράμματα από πολλές εταιρείες, με τους όρους δίπλα-δίπλα. Όχι μόνο την τιμή.</p>
+      </article>
+      <article class="h-card p-8 lg:p-10 lg:w-[420px] lg:h-[440px] flex flex-col">
+        <span class="serif italic text-gold text-[64px] leading-none tnum">03</span>
+        <h3 class="serif text-[32px] mt-auto">Εξηγώ.</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ivory/70">Τι καλύπτεται, τι εξαιρείται, ποια είναι η απαλλαγή. Σε απλά ελληνικά, πριν υπογράψετε.</p>
+      </article>
+      <article class="h-card p-8 lg:p-10 lg:w-[420px] lg:h-[440px] flex flex-col">
+        <span class="serif italic text-gold text-[64px] leading-none tnum">04</span>
+        <h3 class="serif text-[32px] mt-auto">Μένω.</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-ivory/70">Κάθε χρόνο ξαναβλέπουμε τα συμβόλαια πριν τη λήξη. Και την ημέρα της ζημιάς, με παίρνετε στο κινητό.</p>
+      </article>
+      <article class="rounded-[28px] bg-ivory text-ink p-8 lg:p-10 lg:w-[560px] lg:h-[440px] flex flex-col">
+        <p class="text-[12px] tracking-[.16em] uppercase font-semibold text-brassink">Η διαφορα</p>
+        <div class="mt-5 grid grid-cols-[1fr_auto_auto] gap-x-5 text-[14px]">
+          <span></span><span class="text-mute font-semibold pb-3">Online</span><span class="text-navy font-semibold pb-3">Μέσω Γιώργου</span>
+          <span class="py-3 border-t border-line">Ποιον καλείτε σε ζημιά</span><span class="py-3 border-t border-line text-mute">Κέντρο</span><span class="py-3 border-t border-line font-semibold">Τον ίδιο</span>
+          <span class="py-3 border-t border-line">Ποιος διαβάζει τις εξαιρέσεις</span><span class="py-3 border-t border-line text-mute">Εσείς</span><span class="py-3 border-t border-line font-semibold">Εγώ</span>
+          <span class="py-3 border-t border-line">Σύγκριση εταιρειών</span><span class="py-3 border-t border-line text-mute">Μία</span><span class="py-3 border-t border-line font-semibold">Πολλές</span>
+          <span class="py-3 border-t border-line">Ετήσιος έλεγχος</span><span class="py-3 border-t border-line text-mute">—</span><span class="py-3 border-t border-line font-semibold">Ναι</span>
+          <!-- ⚑ confirm with client: no extra cost to the client -->
+          <span class="py-3 border-t border-line">Επιπλέον κόστος</span><span class="py-3 border-t border-line text-mute tnum">0 €</span><span class="py-3 border-t border-line font-semibold tnum">0 €</span>
+        </div>
+      </article>
+      <a href="aktinografia.html" class="group rounded-[28px] bg-gold text-night p-8 lg:p-10 lg:w-[420px] lg:h-[440px] flex flex-col" data-cursor>
+        <i data-lucide="scan-line" class="w-8 h-8"></i>
+        <h3 class="serif text-[34px] leading-tight mt-auto">Έχετε ήδη συμβόλαια;</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-night/80">Στείλτε μου φωτογραφίες και παίρνετε δωρεάν γραπτό έλεγχο: τι πληρώνετε δύο φορές, τι λείπει.</p>
+        <span class="mt-6 inline-flex items-center gap-2 font-semibold">Η Ακτινογραφία<i data-lucide="arrow-up-right" class="w-5 h-5 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · CLAIMS ============ -->
+<section id="apozimioseis" class="on-light bg-ivory py-28 lg:py-40">
+  <div class="max-w-site mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-32">
+        <p class="eyebrow">Αποζημιωσεις</p>
+        <h2 class="display mt-6 text-[clamp(2.4rem,5vw,4.6rem)] text-night">Μια ασφάλεια κρίνεται <em>την ημέρα της ζημιάς</em>.</h2>
+        <p class="mt-6 text-[17px] leading-relaxed text-mute max-w-md">Αυτή η μέρα μοιάζει κάπως έτσι.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7 relative">
+      <div class="absolute left-[27px] top-2 bottom-2 w-px bg-line" aria-hidden="true"><div id="claims-line" class="absolute inset-0 bg-brass"></div></div>
+      <ol class="space-y-16 lg:space-y-24">
+        <li class="claim relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-night text-gold grid place-items-center serif italic text-[22px] tnum">01</span>
+          <p class="text-[12px] tracking-[.16em] uppercase font-semibold text-brassink pt-1">Το πρωτο λεπτο</p>
+          <h3 class="serif text-[clamp(1.6rem,2.8vw,2.3rem)] leading-tight mt-2 text-night">Παίρνετε εμένα, όχι ένα τηλεφωνικό κέντρο.</h3>
+          <p class="mt-3 text-[16px] leading-relaxed text-mute max-w-xl">Στο <a href="tel:+306984588774" class="text-navy font-semibold underline underline-offset-4 decoration-line tnum">6984 588 774</a>, στο κινητό μου. Μου λέτε τι έγινε και σας λέω τι κάνουμε από αυτό το λεπτό.</p>
+        </li>
+        <li class="claim relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-night text-gold grid place-items-center serif italic text-[22px] tnum">02</span>
+          <p class="text-[12px] tracking-[.16em] uppercase font-semibold text-brassink pt-1">Τα χαρτια</p>
+          <h3 class="serif text-[clamp(1.6rem,2.8vw,2.3rem)] leading-tight mt-2 text-night">Τα αναλαμβάνω εγώ.</h3>
+          <p class="mt-3 text-[16px] leading-relaxed text-mute max-w-xl">Δήλωση ζημιάς, δικαιολογητικά, επικοινωνία με την εταιρεία και τον πραγματογνώμονα. Εσείς μου στέλνετε φωτογραφίες· τα υπόλοιπα τα κυνηγάω εγώ.</p>
+        </li>
+        <li class="claim relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-night text-gold grid place-items-center serif italic text-[22px] tnum">03</span>
+          <p class="text-[12px] tracking-[.16em] uppercase font-semibold text-brassink pt-1">Μεχρι την πληρωμη</p>
+          <h3 class="serif text-[clamp(1.6rem,2.8vw,2.3rem)] leading-tight mt-2 text-night">Παρακολουθώ μέχρι να πληρωθείτε.</h3>
+          <p class="mt-3 text-[16px] leading-relaxed text-mute max-w-xl">Σας ενημερώνω σε κάθε βήμα. Αν η εταιρεία αρνηθεί ή καθυστερήσει, ξέρω ποιον να πάρω και τι να ζητήσω.</p>
+        </li>
+        <li class="claim relative pl-20">
+          <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-gold text-night grid place-items-center"><i data-lucide="triangle-alert" class="w-6 h-6"></i></span>
+          <div class="rounded-[24px] bg-night text-ivory p-7 sm:p-9">
+            <h3 class="serif text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">Τροχαίο: τα πρώτα 10 λεπτά</h3>
+            <p class="mt-1 text-[14px] text-ivory/60">Κρατήστε τη λίστα, κάντε ένα screenshot.</p>
+            <ol class="mt-6 space-y-4 text-[15px] leading-relaxed text-ivory/85">
+              <li class="flex gap-4"><span class="serif italic text-gold text-[20px] leading-none w-5 shrink-0 tnum">1</span><span>Ελέγξτε αν υπάρχει τραυματίας. Αν ναι, καλέστε το <a class="font-semibold underline underline-offset-4 decoration-white/30" href="tel:166">166</a> και το <a class="font-semibold underline underline-offset-4 decoration-white/30" href="tel:100">100</a>, ή το <a class="font-semibold underline underline-offset-4 decoration-white/30" href="tel:112">112</a>.</span></li>
+              <li class="flex gap-4"><span class="serif italic text-gold text-[20px] leading-none w-5 shrink-0 tnum">2</span><span>Φωτογραφίστε τις θέσεις των οχημάτων, τις ζημιές, τις πινακίδες και το σημείο.</span></li>
+              <li class="flex gap-4"><span class="serif italic text-gold text-[20px] leading-none w-5 shrink-0 tnum">3</span><span>Συμπληρώστε μαζί με τον άλλο οδηγό το Δελτίο Φιλικού Διακανονισμού. Υπογράφετε μόνο ό,τι συμφωνείτε.</span></li>
+              <li class="flex gap-4"><span class="serif italic text-gold text-[20px] leading-none w-5 shrink-0 tnum">4</span><span>Μην αναλάβετε ευθύνη προφορικά. Γράψτε μόνο τα γεγονότα.</span></li>
+              <li class="flex gap-4"><span class="serif italic text-gold text-[20px] leading-none w-5 shrink-0 tnum">5</span><span>Καλέστε την οδική βοήθεια του συμβολαίου σας και στείλτε μου τις φωτογραφίες στο Viber.</span></li>
+            </ol>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · NUMBERS ============ -->
+<section aria-label="Με αριθμούς" class="on-dark bg-navy text-ivory">
+  <div class="max-w-site mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4">
+    <div class="stat py-14 lg:py-20 pr-6 border-b lg:border-b-0 border-r border-white/10">
+      <p class="serif font-light text-[clamp(3rem,6vw,5.5rem)] leading-none tnum"><span data-count="2009">2009</span></p>
+      <p class="mt-4 text-[14px] leading-snug text-ivory/70 max-w-[16rem]">Η Protect Insurance Consultants δραστηριοποιείται από το 2009</p>
+    </div>
+    <div class="stat py-14 lg:py-20 px-6 border-b lg:border-b-0 lg:border-r border-white/10">
+      <p class="serif font-light text-[clamp(3rem,6vw,5.5rem)] leading-none tnum"><span data-count="6">6</span></p>
+      <p class="mt-4 text-[14px] leading-snug text-ivory/70 max-w-[16rem]">κλάδοι ασφάλισης, σε ένα σημείο</p>
+    </div>
+    <div class="stat py-14 lg:py-20 pr-6 lg:px-6 border-r border-white/10">
+      <p class="serif font-light text-[clamp(3rem,6vw,5.5rem)] leading-none tnum"><span data-count="1">1</span></p>
+      <p class="mt-4 text-[14px] leading-snug text-ivory/70 max-w-[16rem]">τηλέφωνο για όλα, το δικό μου: <span class="whitespace-nowrap tnum">6984 588 774</span></p>
+    </div>
+    <div class="stat py-14 lg:py-20 px-6">
+      <!-- ⚑ confirm with client -->
+      <p class="serif font-light text-[clamp(3rem,6vw,5.5rem)] leading-none tnum"><span data-count="0">0</span> €</p>
+      <p class="mt-4 text-[14px] leading-snug text-ivory/70 max-w-[16rem]">επιπλέον κόστος για εσάς. Την αμοιβή μου την πληρώνει η ασφαλιστική</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · QUOTE WIZARD ============ -->
+<section id="prosfora" class="on-dark bg-night text-ivory py-28 lg:py-36 relative overflow-hidden">
+  <img src="assets/logo-mark-light.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -left-[12vw] bottom-[-20vh] h-[90vh] w-auto opacity-[.03]">
+  <div class="relative max-w-site mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-4">
+      <p class="eyebrow">Προσφορα σε 4 βηματα</p>
+      <h2 class="display mt-6 text-[clamp(2.4rem,4.6vw,4rem)]">Πείτε μου τι χρειάζεστε. Τη σύγκριση την κάνω <em>εγώ</em>.</h2>
+      <p class="mt-6 text-ivory/70 text-[16px] leading-relaxed">Χωρίς δέσμευση. Δεν χρειάζονται έγγραφα σε αυτό το στάδιο.</p>
+      <ul class="mt-10 space-y-4 text-[15px] text-ivory/80">
+        <li class="flex gap-3"><i data-lucide="check" class="w-[18px] h-[18px] text-gold shrink-0 mt-0.5"></i>Σύγκριση από πολλές εταιρείες, σε μία σελίδα</li>
+        <li class="flex gap-3"><i data-lucide="check" class="w-[18px] h-[18px] text-gold shrink-0 mt-0.5"></i>Απάντηση από τον ίδιο, όχι από τηλεφωνικό κέντρο</li>
+        <li class="flex gap-3"><i data-lucide="check" class="w-[18px] h-[18px] text-gold shrink-0 mt-0.5"></i>Τα στοιχεία σας δεν χρησιμοποιούνται για διαφήμιση</li>
+      </ul>
+    </div>
+    <div class="lg:col-span-8">
+      <div class="rounded-[32px] border border-white/10 bg-white/[.035] p-5 sm:p-9 lg:p-12 backdrop-blur-sm">
+        <div>
+          <div class="flex items-center justify-between text-[13px] text-ivory/70">
+            <span id="wz-step-label" class="tnum font-medium" aria-live="polite">Βήμα 1 από 4</span>
+            <span id="wz-line-label" class="font-medium text-gold"></span>
+          </div>
+          <div class="mt-3 h-[2px] rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-label="Πρόοδος αιτήματος" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="wz-progress">
+            <div id="wz-progress-fill" class="h-full bg-gold rounded-full" style="width:25%"></div>
+          </div>
+        </div>
+        <div id="wz-body" class="mt-9"></div>
+        <div id="wz-nav" class="mt-9 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+          <button type="button" id="wz-back" class="inline-flex items-center gap-2 min-h-[44px] px-2 text-[15px] font-medium text-ivory/80 hover:text-ivory invisible"><i data-lucide="arrow-left" class="w-4 h-4"></i>Πίσω</button>
+          <button type="button" id="wz-next" class="btn btn-gold hidden">Συνέχεια<i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <p class="mt-4 text-[13px] text-ivory/60 flex items-center gap-2"><i data-lucide="lock-keyhole" class="w-4 h-4 text-gold"></i>Κανένα spam. Ένας σύμβουλος. Σύγκριση μέσα σε 24 ώρες εργάσιμες.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · ADVISOR ============ -->
+<section id="symvoulos" class="on-light bg-paper py-28 lg:py-40">
+  <div class="max-w-site mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+    <div class="lg:col-span-5">
+      <div class="portrait max-w-[460px] mx-auto lg:mx-0" id="portrait">
+        <div class="portrait-fallback">
+          <img src="assets/logo-mark-light.png" alt="" aria-hidden="true" width="278" height="354" class="w-[34%] h-auto opacity-95">
+        </div>
+        <!-- Drop the client's portrait at assets/giorgos-marakas.jpg (min. 1000×1250). Shows the logo until then. -->
+        <img class="photo" src="assets/giorgos-marakas.jpg" alt="Ο Γιώργος Μάρακας" width="1000" height="1250" loading="lazy" onerror="this.remove()">
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <p class="eyebrow">Ο συμβουλος σας</p>
+      <h2 id="advisor-name" class="display mt-6 text-[clamp(3rem,7vw,6.5rem)] text-night">Γιώργος Μάρακας</h2>
+      <p class="mt-3 text-mute text-[18px]">Ασφαλιστικός &amp; Χρηματοοικονομικός Σύμβουλος</p>
+
+      <dl class="mt-10 border-t border-line text-[15px]">
+        <div class="flex gap-3 py-4 border-b border-line" data-cfg-row="years"><dt class="sr-only">Εμπειρία</dt><i data-lucide="calendar-check" class="w-[18px] h-[18px] text-brassink shrink-0 mt-0.5"></i><dd class="tnum" data-cfg="years" data-tpl="{v} χρόνια στην ασφαλιστική αγορά"></dd></div>
+        <div class="flex gap-3 py-4 border-b border-line"><dt class="sr-only">Συνεργασία</dt><i data-lucide="building-2" class="w-[18px] h-[18px] text-brassink shrink-0 mt-0.5"></i><dd>Συνεργάτης της Protect Insurance Consultants</dd></div>
+        <div class="flex gap-3 py-4 border-b border-line" data-cfg-row="registry"><dt class="sr-only">Μητρώο</dt><i data-lucide="badge-check" class="w-[18px] h-[18px] text-brassink shrink-0 mt-0.5"></i><dd class="tnum" data-cfg="registry" data-tpl="Αρ. Μητρώου Ασφαλιστικών Διαμεσολαβητών: {v}"></dd></div>
+        <div class="flex gap-3 py-4 border-b border-line"><dt class="sr-only">Γραφείο</dt><i data-lucide="map-pin" class="w-[18px] h-[18px] text-brassink shrink-0 mt-0.5"></i><dd><span data-cfg="area" data-tpl="Γραφείο: {v}, Αθήνα" data-fallback="Γραφείο στην Αθήνα · εξυπηρέτηση σε όλη την Ελλάδα"></span></dd></div>
+      </dl>
+
+      <div class="mt-9 space-y-4 text-[17px] leading-relaxed text-ink/85 max-w-2xl">
+        <p>Δεν είμαι υπάλληλος μιας ασφαλιστικής εταιρείας. Μέσω της Protect Insurance Consultants συγκρίνω προγράμματα από πολλές εταιρείες και σας προτείνω αυτό που ταιριάζει σε εσάς, όχι απαραίτητα το ακριβότερο. Κι αν το συμβόλαιο που ήδη έχετε είναι καλό, θα σας το πω.</p>
+      </div>
+
+      <figure class="mt-12">
+        <blockquote class="serif italic font-light text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.2] text-night">«Αν δεν μπορώ να σας εξηγήσω ένα συμβόλαιο σε δύο λεπτά, δεν θα σας ζητήσω να το υπογράψετε.»</blockquote>
+        <figcaption class="mt-6 flex items-center gap-5">
+          <svg id="signature" width="230" height="78" viewBox="0 0 230 78" fill="none" role="img" aria-label="Υπογραφή: Γ. Μάρακας">
+            <path d="M14 46c6-22 26-36 34-28 6 7-6 26-20 30-10 3-12-8-2-12 12-5 24 2 22 14-2 9-10 14-12 10M66 50c4-10 8-20 12-22 3-1 2 10 1 20 4-11 9-21 13-21 3 0 1 12 1 21 4-10 9-19 13-19 4 0 1 16 6 16 5 0 8-14 14-14 4 0 4 6 0 9-5 4-11 2-8-4M132 50c2-7 6-15 9-15 2 0-1 11 2 11 4 0 7-12 11-12M154 44c4-8 12-10 12-4 0 6-10 10-8 3M170 50c3-10 6-24 8-30M168 40c6-2 10 2 6 6-3 3 3 6 8 4M190 44c4-8 12-10 12-4 0 6-10 10-8 3M206 46c3-6 12-8 10-2-2 5-12 6-8 0M24 62c50-6 120-8 190-6" stroke="#86672A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </figcaption>
+      </figure>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="tel:+306984588774" class="btn btn-navy" data-cursor data-magnetic>Μιλήστε μαζί μου απευθείας<i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="viber://chat?number=%2B306984588774" class="btn btn-line-dark" data-cursor><i data-lucide="message-circle" class="w-4 h-4"></i>Viber</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · REVIEWS ============ -->
+<!-- ⚠️ SAMPLE REVIEWS: replace with real Google reviews before launch, or set CONFIG.showSampleReviews = false. Never publish as genuine. -->
+<section id="kritikes" class="on-light bg-ivory py-28 lg:py-36 border-t border-line" data-sample-reviews>
+  <div class="max-w-site mx-auto px-5 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div>
+        <p class="eyebrow">Κριτικες</p>
+        <h2 class="display mt-6 text-[clamp(2.4rem,5vw,4.6rem)] text-night">Τι λένε όσοι <em>χρειάστηκαν</em> κάτι.</h2>
+      </div>
+      <a id="rating-chip" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-5 min-h-[52px] rounded-full border border-line bg-paper self-start md:self-auto">
+        <span class="flex text-brass" aria-hidden="true"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></span>
+        <span class="text-[15px] font-semibold tnum" id="rating-text"></span>
+      </a>
+    </div>
+    <div id="reviews" class="snap-row mt-16 flex md:grid md:grid-cols-3 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 pb-2"></div>
+  </div>
+</section>
+
+<!-- ============ 11 · FAQ ============ -->
+<section id="erotiseis" class="on-light bg-ivory pb-28 lg:pb-40">
+  <div class="max-w-site mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-32">
+        <p class="eyebrow">Ερωτησεις</p>
+        <h2 class="display mt-6 text-[clamp(2.4rem,4.6vw,4rem)] text-night">Όσα ρωτάνε όλοι <em>πριν</em> υπογράψουν.</h2>
+        <p class="mt-6 text-mute text-[15px]">Δεν βρίσκετε τη δική σας; <a href="tel:+306984588774" class="text-navy font-semibold underline underline-offset-4 decoration-line tnum">6984 588 774</a></p>
+      </div>
+    </div>
+    <div class="lg:col-span-8 border-t border-night/15" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ============ 12 · ENERGY ============ -->
+<section aria-labelledby="energy-h" class="on-light bg-ivory pb-28">
+  <div class="max-w-site mx-auto px-5 sm:px-8">
+    <div class="rounded-[28px] border border-line bg-paper p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Και κατι ακομη</p>
+        <h2 id="energy-h" class="serif font-light text-[clamp(1.8rem,3.2vw,2.6rem)] leading-tight mt-4 text-night">Ο λογαριασμός ρεύματος και φυσικού αερίου σας.</h2>
+        <p class="mt-4 text-[16px] leading-relaxed text-mute max-w-2xl">Κάνω την ίδια δουλειά και για την ενέργεια: συγκρίνω τιμολόγια παρόχων για σπίτι και επιχείρηση. Αν συμφέρει η αλλαγή, αναλαμβάνω τη μεταφορά, και η παροχή δεν διακόπτεται.</p>
+      </div>
+      <div class="lg:col-span-5 lg:justify-self-end">
+        <a href="viber://chat?number=%2B306984588774" class="btn btn-navy" data-cursor><i data-lucide="zap" class="w-4 h-4"></i>Στείλτε τον λογαριασμό στο Viber</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 · FINAL CTA ============ -->
+<section class="on-dark bg-night text-ivory pt-28 lg:pt-40 pb-16 overflow-hidden relative">
+  <div class="max-w-site mx-auto px-5 sm:px-8">
+    <p class="eyebrow">Επομενο βημα</p>
+    <h2 id="cta-title" class="display mt-8 text-[clamp(3.6rem,13vw,13rem)] leading-[.9]">Ας <em>μιλήσουμε</em>.</h2>
+    <div class="mt-14 flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+      <p class="text-[18px] leading-relaxed text-ivory/70 max-w-xl">Στείλτε μου τα συμβόλαια που ήδη έχετε ή ξεκινήστε μια νέα προσφορά. Απάντηση μέσα σε 24 ώρες εργάσιμες.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#prosfora" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gold text-night grid place-items-center text-center font-semibold text-[16px] leading-tight transition-colors duration-500 hover:bg-ivory" data-cursor data-magnetic>Ζητήστε<br>σύγκριση</a>
+        <a href="tel:+306984588774" class="btn btn-line tnum" data-cursor><i data-lucide="phone" class="w-4 h-4"></i>6984 588 774</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="on-dark bg-night text-ivory border-t border-white/10">
+  <div class="max-w-site mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
+    <div class="md:col-span-4">
+      <img src="assets/logo-full-light.png" alt="Marakas Giorgos, Insurance &amp; Financial Agent" width="837" height="541" loading="lazy" class="w-[220px] h-auto">
+    </div>
+    <div class="md:col-span-4">
+      <p class="text-[12px] tracking-[.18em] uppercase font-semibold text-gold">Επικοινωνια</p>
+      <ul class="mt-5 space-y-1 text-[15px] text-ivory/85">
+        <li><a href="tel:+306984588774" class="inline-flex items-center gap-2.5 min-h-[40px] hover:text-gold tnum"><i data-lucide="phone" class="w-4 h-4 text-gold"></i>6984 588 774</a></li>
+        <li><a href="mailto:g.marakas@protectinsurance.gr" class="inline-flex items-center gap-2.5 min-h-[40px] hover:text-gold break-all"><i data-lucide="mail" class="w-4 h-4 text-gold shrink-0"></i>g.marakas@protectinsurance.gr</a></li>
+        <li><a href="viber://chat?number=%2B306984588774" class="inline-flex items-center gap-2.5 min-h-[40px] hover:text-gold"><i data-lucide="message-circle" class="w-4 h-4 text-gold"></i>Viber</a></li>
+        <li><a href="https://wa.me/306984588774" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 min-h-[40px] hover:text-gold"><i data-lucide="message-square" class="w-4 h-4 text-gold"></i>WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/marakasgiorgos/" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 min-h-[40px] hover:text-gold"><i data-lucide="at-sign" class="w-4 h-4 text-gold"></i>@marakasgiorgos</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-4">
+      <p class="text-[12px] tracking-[.18em] uppercase font-semibold text-gold">Ωραριο</p>
+      <!-- ⚑ confirm hours with client -->
+      <dl class="mt-5 text-[15px] space-y-3 tnum text-ivory/85">
+        <div class="flex justify-between gap-4 border-b border-white/10 pb-3"><dt>Δευτέρα – Παρασκευή</dt><dd class="text-ivory/60">09:00 – 20:00</dd></div>
+        <div class="flex justify-between gap-4 border-b border-white/10 pb-3"><dt>Σάββατο</dt><dd class="text-ivory/60">10:00 – 14:00</dd></div>
+        <div class="flex justify-between gap-4"><dt>Ζημιές &amp; επείγοντα</dt><dd class="text-ivory/60">στο κινητό</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="max-w-site mx-auto px-5 sm:px-8 pb-10">
+    <div class="pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-12 gap-6 text-[13px] leading-relaxed text-ivory/55">
+      <p class="md:col-span-8">Ο Γιώργος Μάρακας είναι ασφαλιστικός διαμεσολαβητής<span data-cfg="registry" data-tpl=", εγγεγραμμένος στο Μητρώο Ασφαλιστικών Διαμεσολαβητών με αρ. {v}"></span>, και συνεργάζεται με την Protect Insurance Consultants. Οι πληροφορίες του ιστότοπου είναι ενημερωτικές και δεν αποτελούν πρόταση ασφάλισης ή επενδυτική συμβουλή. Καλύψεις, όρια και εξαιρέσεις ορίζονται από τους όρους κάθε ασφαλιστηρίου. Οι αποδόσεις επενδυτικών προγραμμάτων δεν είναι εγγυημένες.</p>
+      <div class="md:col-span-4 md:text-right space-y-2">
+        <p class="flex md:justify-end flex-wrap gap-x-5 gap-y-1">
+          <a href="privacy.html" class="underline underline-offset-4 decoration-white/20 hover:text-ivory">Πολιτική απορρήτου</a>
+          <a href="terms.html" class="underline underline-offset-4 decoration-white/20 hover:text-ivory">Όροι χρήσης</a>
+          <a href="cookies.html" class="underline underline-offset-4 decoration-white/20 hover:text-ivory">Cookies</a>
+        </p>
+        <p class="tnum">© <span id="year">2026</span> Γιώργος Μάρακας</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE THUMB BAR ============ -->
+<nav id="thumb-bar" class="md:hidden fixed inset-x-0 bottom-0 z-[95] bg-night/95 backdrop-blur text-ivory border-t border-white/10" aria-label="Γρήγορη επικοινωνία">
+  <div class="grid grid-cols-4 h-[64px] text-[12px] font-medium">
+    <a href="tel:+306984588774" class="flex flex-col items-center justify-center gap-1"><i data-lucide="phone" class="w-5 h-5"></i>Κλήση</a>
+    <a href="viber://chat?number=%2B306984588774" class="flex flex-col items-center justify-center gap-1"><i data-lucide="message-circle" class="w-5 h-5"></i>Viber</a>
+    <a href="https://wa.me/306984588774" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1"><i data-lucide="message-square" class="w-5 h-5"></i>WhatsApp</a>
+    <a href="#prosfora" class="flex flex-col items-center justify-center gap-1 bg-gold text-night font-semibold"><i data-lucide="arrow-up-right" class="w-5 h-5"></i>Προσφορά</a>
+  </div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite" class="is-hidden fixed left-1/2 -translate-x-1/2 bottom-[88px] md:bottom-8 z-[160] bg-ivory text-night text-[14px] px-5 py-3 rounded-2xl shadow-lg w-max max-w-[92vw] text-center"></div>
+
+<script>
+/* =====================================================================
+   CONFIG: fill in the client's facts. Empty values hide their lines.
+   ===================================================================== */
+const CONFIG = {
+  registry: '',            // ⚑ e.g. '12345 · ΕΒΕΑ'
+  years: '',               // ⚑ e.g. '12'
+  area: '',                // ⚑ e.g. 'Χαλάνδρι'
+  googleRating: '',        // ⚑ e.g. '4,9'
+  googleCount: '',         // ⚑ e.g. '38'
+  googleUrl: '',           // ⚑ Google Business review link
+  web3formsKey: '',        // ⚑ web3forms.com access key (wizard → email)
+  showSampleReviews: true  // ⚠️ set false (or replace the reviews) before launch
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+/* ---------- Config binding ---------- */
+document.querySelectorAll('[data-cfg]').forEach(el => {
+  const v = CONFIG[el.dataset.cfg];
+  if (v) el.textContent = el.dataset.tpl.replace('{v}', v);
+  else if (el.dataset.fallback) el.textContent = el.dataset.fallback;
+  else (el.closest('[data-cfg-row]') || el).remove();
+});
+if (CONFIG.googleRating) {
+  $('rating-text').textContent = `${CONFIG.googleRating} · ${CONFIG.googleCount} κριτικές στο Google`;
+  if (CONFIG.googleUrl) $('rating-chip').href = CONFIG.googleUrl; else $('rating-chip').removeAttribute('href');
+} else $('rating-chip').remove();
+$('year').textContent = new Date().getFullYear();
+
+/* =====================================================================
+   COVERAGE CHAPTERS + RINGS
+   ===================================================================== */
+const CHAPTERS = [
+  { id:'ygeia', label:'Υγεια', title:'Υγεία', lead:'Ιδιωτική ασφάλιση υγείας, νοσοκομειακή και εξωνοσοκομειακή.',
+    covered:['Νοσηλεία σε ιδιωτικό νοσοκομείο: δωμάτιο, χειρουργείο, ΜΕΘ','Αμοιβές χειρουργών, έως το όριο του προγράμματος','Γιατροί και εξετάσεις, στα εξωνοσοκομειακά προγράμματα'],
+    stat:'5.300 €', statNote:'κατέβαλε η εταιρεία σε νοσηλεία 6.800 €, με απαλλαγή 1.500 €', cta:'Προσφορά υγείας' },
+  { id:'zoi', label:'Ζωη', title:'Ζωή', lead:'Κεφάλαιο για την οικογένεια ή για την εξόφληση ενός δανείου.',
+    covered:['Κεφάλαιο στους δικαιούχους σε περίπτωση θανάτου','Μόνιμη ολική ανικανότητα, ως πρόσθετη κάλυψη','Εφάπαξ ποσό σε διάγνωση σοβαρής ασθένειας'],
+    stat:'150.000 €', statNote:'κεφάλαιο για 20 χρόνια: εξοφλεί στεγαστικό 120.000 € και αφήνει 30.000 €', cta:'Προσφορά ζωής' },
+  { id:'syntaxi', label:'Συνταξη', title:'Σύνταξη & Αποταμίευση', lead:'Μηνιαίο πρόγραμμα με στόχο, εγγυημένο ή επενδυτικό.',
+    covered:['Μηνιαίες ή εφάπαξ καταβολές','Επιλογή εγγυημένου κεφαλαίου ή επενδυτικού προγράμματος','Εφάπαξ ποσό ή μηνιαία σύνταξη στη λήξη'],
+    stat:'45.000 €', statNote:'καταβολές με 150 € τον μήνα για 25 χρόνια. Οι επενδυτικές αποδόσεις δεν είναι εγγυημένες', cta:'Σχεδιάστε το πρόγραμμα' },
+  { id:'oxima', label:'Οχημα', title:'Όχημα', lead:'Από τη βασική αστική ευθύνη μέχρι την πλήρη (μικτή) κάλυψη.',
+    covered:['Αστική ευθύνη προς τρίτους (υποχρεωτική)','Οδική βοήθεια, θραύση κρυστάλλων','Πυρκαγιά, κλοπή, φυσικά φαινόμενα, ίδιες ζημιές'],
+    stat:'240 €', statNote:'πλήρωσε ο ασφαλισμένος για ζημιά από χαλάζι 2.400 €, με απαλλαγή 10%', cta:'Προσφορά οχήματος' },
+  { id:'katoikia', label:'Κατοικια', title:'Κατοικία', lead:'Κτίριο, περιεχόμενο και ευθύνη προς γείτονες.',
+    covered:['Πυρκαγιά, σεισμός (ως πρόσθετη), θραύση σωληνώσεων','Κλοπή και διάρρηξη περιεχομένου','Αστική ευθύνη προς γείτονες και τρίτους'],
+    stat:'3.100 €', statNote:'ζημιά από σπασμένο σωλήνα, σε εσάς και στον κάτω όροφο. Καλύφθηκαν και οι δύο', cta:'Προσφορά κατοικίας' },
+  { id:'epixeirisi', label:'Επιχειρηση', title:'Επιχείρηση', lead:'Επαγγελματική ευθύνη, περιουσία, πιστώσεις, ομαδικά προσωπικού.',
+    covered:['Επαγγελματική Αστική Ευθύνη για λάθος ή παράλειψη','Περιουσία, εξοπλισμός και διακοπή εργασιών','Ασφάλεια πιστώσεων και ομαδικά προγράμματα'],
+    stat:'36.000 €', statNote:'αποζημίωση σε χονδρέμπορο για απλήρωτα τιμολόγια 40.000 €, με κάλυψη 90%', cta:'Προσφορά για την επιχείρηση' }
+];
+$('chapters').innerHTML = CHAPTERS.map((c, i) => `
+  <article class="chapter rounded-[24px] lg:rounded-none border border-line lg:border-0 bg-ivory lg:bg-transparent p-6 sm:p-8 lg:p-0 ${i === 0 ? 'is-active' : ''}" data-i="${i}" aria-labelledby="ch-${c.id}">
+    <p class="chip-num text-[22px] tnum">${String(i + 1).padStart(2, '0')}</p>
+    <h3 id="ch-${c.id}" class="serif font-light text-[clamp(2.2rem,4vw,3.6rem)] leading-[1] tracking-tight text-night mt-2">${c.title}</h3>
+    <p class="mt-4 text-[17px] leading-relaxed text-mute max-w-lg">${c.lead}</p>
+    <ul class="mt-6 space-y-2.5 text-[15px] text-ink/85">${c.covered.map(t => `<li class="flex gap-3"><i data-lucide="check" class="w-[18px] h-[18px] text-sage shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}</ul>
+    <div class="mt-7 flex flex-wrap items-end gap-x-8 gap-y-5">
+      <div class="max-w-[20rem]">
+        <p class="serif font-light text-[40px] leading-none text-navy tnum">${c.stat}</p>
+        <p class="mt-2 text-[13px] leading-snug text-mute tnum">${c.statNote}</p>
+      </div>
+      <button type="button" class="btn btn-navy !min-h-[48px]" data-start="${c.id}" data-cursor>${c.cta}<i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+    </div>
+  </article>`).join('');
+
+(() => {
+  const svg = $('rings'), cx = 300, cy = 300;
+  let html = '<g class="rings-rot">';
+  CHAPTERS.forEach((c, i) => {
+    const r = 118 + i * 30;
+    html += `<path id="rp-${i}" d="M${cx},${cy} m-${r},0 a${r},${r} 0 1,1 ${r * 2},0 a${r},${r} 0 1,1 -${r * 2},0" class="ring ${i === 0 ? 'is-active' : ''}" data-ring="${i}"/>`;
+    html += `<text class="ring-label ${i === 0 ? 'is-active' : ''}" data-ring-label="${i}" dy="-6"><textPath href="#rp-${i}" startOffset="${(i * 13) % 100}%">${c.label}</textPath></text>`;
+  });
+  svg.innerHTML = html + '</g>';
+})();
+function setChapter(i) {
+  document.querySelectorAll('.chapter').forEach(el => el.classList.toggle('is-active', +el.dataset.i === i));
+  document.querySelectorAll('[data-ring]').forEach(el => el.classList.toggle('is-active', +el.dataset.ring <= i));
+  document.querySelectorAll('[data-ring-label]').forEach(el => el.classList.toggle('is-active', +el.dataset.ringLabel === i));
+  $('layer-idx').textContent = String(i + 1).padStart(2, '0');
+}
+
+/* =====================================================================
+   REVIEWS (samples)
+   ===================================================================== */
+const REVIEWS = [
+  { tag:'Αποζημίωση σε 11 ημέρες', q:'Έσπασε σωλήνας και πλημμύρισε ο από κάτω. Πήρα τον Γιώργο Κυριακή μεσημέρι και σήκωσε. Την Τρίτη ήρθε πραγματογνώμονας, και σε 11 μέρες είχαν πληρωθεί και οι δύο ζημιές.', who:'Ελένη Κ.', what:'Κατοικία' },
+  { tag:'−310 € τον χρόνο', q:'Του έστειλα τα συμβόλαια του αυτοκινήτου και του σπιτιού μόνο για να τα δει. Βρήκε ότι πλήρωνα δύο φορές οδική βοήθεια και ότι ο σεισμός δεν ήταν καν μέσα. Ίδιες καλύψεις, συν σεισμός, 310 € λιγότερα.', who:'Νίκος Π.', what:'Όχημα & Κατοικία' },
+  { tag:'Ομαδικό για 9 άτομα', q:'Ήθελα πρόγραμμα υγείας για το προσωπικό χωρίς να χάσω μέρες σε συναντήσεις. Μου έφερε τρεις προτάσεις σε έναν πίνακα και διαλέξαμε σε μία ώρα. Από τότε, για κάθε αποζημίωση οι εργαζόμενοι παίρνουν εκείνον, όχι εμένα.', who:'Δημήτρης Α.', what:'Ιδιοκτήτης εστιατορίου' }
+];
+if (CONFIG.showSampleReviews) {
+  $('reviews').innerHTML = REVIEWS.map(r => `
+    <figure class="review shrink-0 w-[86%] sm:w-[60%] md:w-auto snap-start rounded-[28px] bg-paper border border-line p-7 sm:p-9 flex flex-col">
+      <span class="self-start text-[12px] font-semibold px-3 py-1.5 rounded-full bg-[#EAF1EC] text-sage tnum">${r.tag}</span>
+      <blockquote class="mt-6 serif font-light text-[21px] leading-[1.45] text-night flex-1">«${r.q}»</blockquote>
+      <figcaption class="mt-8 pt-5 border-t border-line text-[14px]"><span class="font-semibold">${r.who}</span> <span class="text-mute">· ${r.what}</span></figcaption>
+    </figure>`).join('');
+} else document.querySelector('[data-sample-reviews]').remove();
+
+/* =====================================================================
+   FAQ
+   ===================================================================== */
+const FAQ = [
+  ['Πληρώνω παραπάνω αν ασφαλιστώ μέσω συμβούλου;', 'Όχι. Την προμήθειά μου την καταβάλλει η ασφαλιστική εταιρεία και είναι ήδη μέσα στο τιμολόγιό της, είτε αγοράσετε από εμένα είτε απευθείας. Η διαφορά είναι ότι μέσω εμένα έχετε κάποιον να συγκρίνει πριν, και να σας υπερασπιστεί μετά.'],
+  ['Μπορώ να αλλάξω ασφάλεια πριν λήξει το συμβόλαιό μου;', 'Εξαρτάται από τον κλάδο. Στο όχημα και στην κατοικία συνήθως συμφέρει η αλλαγή στη λήξη, για να μη χάσετε ασφάλιστρα. Στην υγεία χρειάζεται προσοχή: ένα νέο πρόγραμμα μπορεί να μην καλύπτει παθήσεις που έχουν ήδη εμφανιστεί. Γι\' αυτό δεν ακυρώνουμε τίποτα πριν εγκριθεί το καινούργιο.'],
+  ['Ποιος με βοηθά όταν χρειαστεί να κάνω δήλωση ζημιάς;', 'Εγώ, προσωπικά. Με καλείτε στο κινητό, σας λέω τι χρειάζεται, και αναλαμβάνω την επικοινωνία με την εταιρεία μέχρι να κλείσει η υπόθεση.'],
+  ['Ποια η διαφορά νοσοκομειακού και εξωνοσοκομειακού προγράμματος;', 'Το νοσοκομειακό καλύπτει ό,τι απαιτεί εισαγωγή: νοσηλεία, χειρουργείο, ΜΕΘ. Το εξωνοσοκομειακό καλύπτει επισκέψεις σε γιατρούς και εξετάσεις χωρίς εισαγωγή. Τα περισσότερα νοικοκυριά χρειάζονται πρώτα το νοσοκομειακό· το εξωνοσοκομειακό είναι συμπλήρωμα.'],
+  ['Είναι εγγυημένα τα χρήματα σε ένα αποταμιευτικό πρόγραμμα;', 'Σε κάποια προγράμματα, ναι: το κεφάλαιο, και μερικές φορές ένα ελάχιστο επιτόκιο, είναι εγγυημένα από την εταιρεία. Στα επενδυτικά (unit-linked) η αξία ακολουθεί τις αγορές και μπορεί να ανέβει ή να πέσει. Θα σας δείξω γραπτώς ποιο είναι ποιο πριν αποφασίσετε.'],
+  ['Χρειάζεται να έρθω στο γραφείο;', 'Όχι απαραίτητα. Τα περισσότερα συμβόλαια ολοκληρώνονται με τηλέφωνο, Viber και ηλεκτρονική υπογραφή. Αν προτιμάτε να τα πούμε από κοντά, κλείνουμε ραντεβού στο γραφείο ή όπου σας βολεύει.'],
+  ['Τι γίνεται με τα προσωπικά μου στοιχεία;', 'Τα χρησιμοποιώ μόνο για να σας ετοιμάσω προσφορές και να εξυπηρετήσω το συμβόλαιό σας. Τα μοιράζομαι μόνο με την ασφαλιστική εταιρεία που θα επιλέξετε, και μόνο όσα χρειάζονται. Ποτέ για διαφήμιση.'],
+  ['Εξυπηρετείτε μόνο στην Αθήνα;', 'Το γραφείο είναι στην Αθήνα, αλλά εξυπηρετώ πελάτες σε όλη την Ελλάδα. Οι δηλώσεις ζημιών και οι πραγματογνώμονες λειτουργούν τοπικά, όπου κι αν βρίσκεστε.']
+];
+const faqList = $('faq-list');
+faqList.innerHTML = FAQ.map(([q, a], i) => `
+  <div class="acc border-b border-night/15">
+    <h3>
+      <button type="button" class="w-full flex items-center justify-between gap-6 py-7 text-left min-h-[64px]" aria-expanded="false" aria-controls="faq-${i}" id="faq-b-${i}" data-cursor>
+        <span class="serif font-light text-[clamp(1.25rem,2.2vw,1.65rem)] leading-snug text-night">${q}</span>
+        <span class="acc-icon w-11 h-11 shrink-0 rounded-full border border-night/15 grid place-items-center text-night"><i data-lucide="plus" class="w-4 h-4"></i></span>
+      </button>
+    </h3>
+    <div class="acc-panel" id="faq-${i}" role="region" aria-labelledby="faq-b-${i}">
+      <div><p class="pb-7 pr-14 text-[16px] leading-relaxed text-mute max-w-2xl">${a}</p></div>
+    </div>
+  </div>`).join('');
+faqList.addEventListener('click', e => {
+  const b = e.target.closest('button[aria-expanded]'); if (!b) return;
+  const item = b.closest('.acc'), open = !item.classList.contains('is-open');
+  faqList.querySelectorAll('.acc').forEach(a => { a.classList.remove('is-open'); a.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (open) { item.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+  setTimeout(() => hasGSAP && ScrollTrigger.refresh(), 650);
+});
+
+/* =====================================================================
+   QUOTE WIZARD
+   ===================================================================== */
+const LINES = {
+  oxima: { label:'Όχημα', caption:'Αυτοκίνητο, μηχανή, επαγγελματικό', icon:'car',
+    s2:[{ id:'typos', short:'Όχημα', q:'Τι όχημα είναι;', opts:['ΙΧ αυτοκίνητο','Μοτοσυκλέτα','Επαγγελματικό'] }],
+    s3:[{ id:'lixi', short:'Λήξη', q:'Πότε λήγει η τωρινή ασφάλεια;', opts:['Σε λιγότερο από 1 μήνα','Σε 1–3 μήνες','Σε πάνω από 3 μήνες','Νέο όχημα, χωρίς ασφάλεια'] },
+        { id:'kalypsi', short:'Κάλυψη', q:'Τι κάλυψη σας ενδιαφέρει;', opts:['Βασική','Βασική + οδική & κρύσταλλα','Πλήρης (μικτή)'] }],
+    hint3:'Δεν ξέρετε; Διαλέξτε «Βασική + οδική & κρύσταλλα» και θα σας δείξω τις διαφορές.' },
+  katoikia: { label:'Κατοικία', caption:'Ιδιόκτητη ή ενοικιαζόμενη', icon:'house',
+    s2:[{ id:'idiotita', short:'Ιδιότητα', q:'Είστε ιδιοκτήτης ή ενοικιαστής;', opts:['Ιδιοκτήτης','Ενοικιαστής'] }],
+    hint2:'Ως ενοικιαστής ασφαλίζετε το περιεχόμενο και την ευθύνη σας, όχι το κτίριο.',
+    s3:[{ id:'akinito', short:'Ακίνητο', q:'Τι ακίνητο είναι;', opts:['Διαμέρισμα','Μονοκατοικία','Εξοχικό'] },
+        { id:'daneio', short:'Στεγαστικό', q:'Υπάρχει στεγαστικό δάνειο;', opts:['Ναι','Όχι'] }] },
+  ygeia: { label:'Υγεία', caption:'Για εσάς ή την οικογένεια', icon:'heart-pulse',
+    s2:[{ id:'gia', short:'Για', q:'Για ποιον είναι το πρόγραμμα;', opts:['Για εμένα','Για ζευγάρι','Για την οικογένεια'] }],
+    s3:[{ id:'ilikia', short:'Ηλικία', q:'Ηλικία του μεγαλύτερου ασφαλισμένου', opts:['Έως 30','31–45','46–60','60+'] },
+        { id:'proteraiotita', short:'Προτεραιότητα', q:'Τι σας ενδιαφέρει περισσότερο;', opts:['Νοσοκομειακή κάλυψη','Γιατροί & εξετάσεις','Και τα δύο'] }],
+    hint3:'Οι περισσότεροι ξεκινούν με νοσοκομειακή, γιατί καλύπτει τα μεγάλα ποσά.' },
+  zoi: { label:'Ζωή', caption:'Προστασία οικογένειας ή δανείου', icon:'heart-handshake',
+    s2:[{ id:'skopos', short:'Σκοπός', q:'Τι θέλετε να προστατέψετε;', opts:['Την οικογένεια','Ένα δάνειο','Την επιχείρηση'] }],
+    s3:[{ id:'ilikia', short:'Ηλικία', q:'Ηλικία', opts:['Έως 30','31–45','46–60','60+'] },
+        { id:'kefalaio', short:'Κεφάλαιο', q:'Περίπου τι κεφάλαιο;', opts:['Έως 50.000 €','50.000–150.000 €','Πάνω από 150.000 €','Δεν ξέρω, θέλω συμβουλή'] }] },
+  syntaxi: { label:'Σύνταξη & Αποταμίευση', caption:'Μηνιαίο πρόγραμμα με στόχο', icon:'piggy-bank',
+    s2:[{ id:'stoxos', short:'Στόχος', q:'Ποιος είναι ο στόχος;', opts:['Συμπληρωματική σύνταξη','Σπουδές παιδιών','Δημιουργία κεφαλαίου'] }],
+    s3:[{ id:'orizontas', short:'Ορίζοντας', q:'Σε πόσα χρόνια το χρειάζεστε;', opts:['Έως 10','10–20','Πάνω από 20'] },
+        { id:'poso', short:'Ποσό', q:'Μηνιαίο ποσό που σας βολεύει', opts:['Έως 100 €','100–300 €','Πάνω από 300 €','Εφάπαξ ποσό'] }],
+    hint3:'Το ποσό αλλάζει αργότερα. Ξεκινήστε από αυτό που αντέχετε άνετα.' },
+  epixeirisi: { label:'Επιχείρηση', caption:'Ευθύνη, περιουσία, πιστώσεις, προσωπικό', icon:'briefcase-business',
+    s2:[{ id:'klados', short:'Κλάδος', q:'Σε ποιον κλάδο δραστηριοποιείστε;', opts:['Υγεία (γιατροί, φαρμακεία)','Μηχανικοί & τεχνικά επαγγέλματα','Νομικοί & λογιστές','Εστίαση & λιανική','Άλλο'] }],
+    s3:[{ id:'anagki', short:'Ανάγκη', q:'Τι χρειάζεστε;', multi:true, opts:['Επαγγελματική ευθύνη','Περιουσία & εξοπλισμός','Ασφάλεια πιστώσεων','Ομαδικό για το προσωπικό'] },
+        { id:'atoma', short:'Προσωπικό', q:'Πόσα άτομα απασχολείτε;', opts:['Μόνο εγώ','2–10','11–50','50+'] }] }
+};
+const CHANNELS = [['Τηλεφωνικά','τηλεφωνικά','phone'],['Viber','μέσω Viber','message-circle'],['WhatsApp','μέσω WhatsApp','message-square'],['Email','με email','mail']];
+const TIMES = [['Πρωί (09–13)','το πρωί'],['Μεσημέρι (13–17)','το μεσημέρι'],['Απόγευμα (17–20)','το απόγευμα']];
+const wz = { step:1, line:null, answers:{}, contact:{ name:'', phone:'', email:'', channel:'Τηλεφωνικά', time:'', note:'', consent:false }, done:false };
+const wzBody = $('wz-body'), wzBack = $('wz-back'), wzNext = $('wz-next');
+
+function optBtn(qid, val, pressed) { return `<button type="button" class="wz-opt" data-q="${qid}" data-v="${esc(val)}" aria-pressed="${pressed}"><span>${esc(val)}</span><span class="wz-check"><i data-lucide="check"></i></span></button>`; }
+function isAnswered(q) { const a = wz.answers[q.id]; return q.multi ? Array.isArray(a) && a.length > 0 : !!a; }
+function questionBlock(q, idx) {
+  const a = wz.answers[q.id];
+  const cols = q.opts.length > 3 || q.opts.some(o => o.length > 22) ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
+  return `<fieldset class="${idx ? 'mt-9' : ''}" data-qblock="${q.id}">
+      <legend class="${idx === 0 ? 'wz-h' : ''} serif font-light text-[clamp(1.5rem,2.8vw,2.1rem)] leading-tight text-ivory" ${idx === 0 ? 'tabindex="-1"' : ''}>${q.q}</legend>
+      ${q.multi ? '<p class="mt-1.5 text-[13px] text-ivory/60">Μπορείτε να διαλέξετε περισσότερα από ένα.</p>' : ''}
+      <div class="mt-5 grid grid-cols-1 ${cols} gap-2.5">${q.opts.map(o => optBtn(q.id, o, q.multi ? (a || []).includes(o) : a === o)).join('')}</div>
+      <p class="wz-err hidden" data-err="${q.id}">Διαλέξτε μία επιλογή για να συνεχίσετε.</p>
+    </fieldset>`;
+}
+const hint = t => `<p class="mt-7 flex gap-2.5 text-[14px] text-ivory/70"><i data-lucide="lightbulb" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i><span>${t}</span></p>`;
+
+function renderWizard(dir = 1, focus = true) {
+  const L = wz.line ? LINES[wz.line] : null;
+  $('wz-step-label').textContent = wz.done ? 'Ολοκληρώθηκε' : `Βήμα ${wz.step} από 4`;
+  $('wz-line-label').textContent = L ? L.label : '';
+  $('wz-progress-fill').style.width = (wz.done ? 100 : wz.step * 25) + '%';
+  $('wz-progress').setAttribute('aria-valuenow', wz.done ? 4 : wz.step);
+  $('wz-nav').classList.toggle('hidden', wz.done);
+  wzBack.classList.toggle('invisible', wz.step === 1 || wz.done);
+  wzNext.classList.toggle('hidden', wz.step < 3 || wz.done);
+  wzNext.disabled = false;
+  wzNext.innerHTML = wz.step === 4 ? 'Στείλτε το αίτημα<i data-lucide="send" class="w-4 h-4"></i>' : 'Συνέχεια<i data-lucide="arrow-right" class="w-4 h-4"></i>';
+  let html = '';
+  if (wz.done) html = confirmHTML();
+  else if (wz.step === 1) {
+    html = `<h3 class="wz-h serif font-light text-[clamp(1.6rem,3vw,2.3rem)] leading-tight text-ivory" tabindex="-1">Τι θέλετε να ασφαλίσετε;</h3>
+      <div class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-2.5">
+        ${Object.entries(LINES).map(([k, l]) => `
+          <button type="button" class="wz-opt wz-card" data-line="${k}" aria-pressed="${wz.line === k}">
+            <span class="wz-icon"><i data-lucide="${l.icon}"></i></span>
+            <span class="font-semibold text-[15px] leading-tight">${l.label}</span>
+            <span class="text-[13px] leading-snug text-ivory/60 font-normal">${l.caption}</span>
+            <span class="wz-check"><i data-lucide="check"></i></span>
+          </button>`).join('')}
+      </div>`;
+  } else if (wz.step === 2) html = L.s2.map(questionBlock).join('') + (L.hint2 ? hint(L.hint2) : '');
+  else if (wz.step === 3) html = L.s3.map(questionBlock).join('') + (L.hint3 ? hint(L.hint3) : '');
+  else html = contactHTML();
+  wzBody.innerHTML = html;
+  lucide.createIcons();
+  if (!reduced) { wzBody.style.setProperty('--dir', (dir > 0 ? 24 : -24) + 'px'); wzBody.classList.remove('wz-in'); void wzBody.offsetWidth; wzBody.classList.add('wz-in'); }
+  if (focus) { const h = wzBody.querySelector('.wz-h'); if (h) h.focus({ preventScroll:true }); }
+  if (hasGSAP) requestAnimationFrame(() => ScrollTrigger.refresh());
+}
+function contactHTML() {
+  const c = wz.contact;
+  return `
+    <h3 class="wz-h serif font-light text-[clamp(1.6rem,3vw,2.3rem)] leading-tight text-ivory" tabindex="-1">Πού να σας στείλω τη σύγκριση;</h3>
+    <form id="wz-form" class="mt-7 grid sm:grid-cols-2 gap-x-4 gap-y-5" novalidate>
+      <div class="sm:col-span-2">
+        <label for="f-name" class="block text-[14px] font-medium text-ivory/85 mb-2">Ονοματεπώνυμο</label>
+        <input id="f-name" class="wz-field" autocomplete="name" placeholder="π.χ. Μαρία Παπαδοπούλου" value="${esc(c.name)}" aria-describedby="e-name">
+        <p id="e-name" class="wz-err hidden">Γράψτε το ονοματεπώνυμό σας.</p>
+      </div>
+      <div>
+        <label for="f-phone" class="block text-[14px] font-medium text-ivory/85 mb-2">Κινητό</label>
+        <input id="f-phone" class="wz-field tnum" type="tel" inputmode="tel" autocomplete="tel" placeholder="69XXXXXXXX" value="${esc(c.phone)}" aria-describedby="e-phone">
+        <p id="e-phone" class="wz-err hidden">Το κινητό χρειάζεται 10 ψηφία και ξεκινά από 69.</p>
+      </div>
+      <div>
+        <label for="f-email" class="block text-[14px] font-medium text-ivory/85 mb-2">Email <span class="text-ivory/55 font-normal" id="email-opt">(προαιρετικό)</span></label>
+        <input id="f-email" class="wz-field" type="email" inputmode="email" autocomplete="email" placeholder="onoma@email.gr" value="${esc(c.email)}" aria-describedby="e-email">
+        <p id="e-email" class="wz-err hidden">Αυτό το email δεν φαίνεται σωστό.</p>
+      </div>
+      <div class="sm:col-span-2">
+        <p class="text-[14px] font-medium text-ivory/85 mb-2" id="l-channel">Πώς προτιμάτε να σας απαντήσω;</p>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="l-channel">
+          ${CHANNELS.map(([v, , ic]) => `<button type="button" role="radio" class="chip inline-flex items-center gap-2" data-chip="channel" data-v="${v}" aria-checked="${c.channel === v}"><i data-lucide="${ic}" class="w-4 h-4"></i>${v}</button>`).join('')}
+        </div>
+      </div>
+      <div class="sm:col-span-2">
+        <p class="text-[14px] font-medium text-ivory/85 mb-2" id="l-time">Πότε σας βολεύει; <span class="text-ivory/55 font-normal">(προαιρετικό)</span></p>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="l-time">
+          ${TIMES.map(([v]) => `<button type="button" role="radio" class="chip tnum" data-chip="time" data-v="${v}" aria-checked="${c.time === v}">${v}</button>`).join('')}
+        </div>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="f-note" class="block text-[14px] font-medium text-ivory/85 mb-2">Κάτι άλλο που πρέπει να ξέρω; <span class="text-ivory/55 font-normal">(προαιρετικό)</span></label>
+        <textarea id="f-note" class="wz-field" placeholder="π.χ. έχω ήδη συμβόλαιο που λήγει τον Μάρτιο">${esc(c.note)}</textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="flex items-start gap-3 cursor-pointer min-h-[44px] text-[14px] leading-relaxed text-ivory/80">
+          <input id="f-consent" type="checkbox" class="mt-0.5 w-5 h-5 shrink-0 accent-[#D9B66F]" ${c.consent ? 'checked' : ''} aria-describedby="e-consent">
+          <span>Συμφωνώ να επικοινωνήσει μαζί μου ο Γιώργος Μάρακας για αυτό το αίτημα. Τα στοιχεία μου δεν θα χρησιμοποιηθούν για διαφήμιση. <a href="privacy.html" class="text-gold underline underline-offset-4">Πολιτική απορρήτου</a></span>
+        </label>
+        <p id="e-consent" class="wz-err hidden">Χρειάζεται η συγκατάθεσή σας για να σας απαντήσω.</p>
+      </div>
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="e-send" class="wz-err hidden sm:col-span-2" role="alert">Η αποστολή δεν ολοκληρώθηκε. Στείλτε το αίτημα απευθείας στο <a class="underline" href="viber://chat?number=%2B306984588774">Viber</a> ή καλέστε στο <a class="underline tnum" href="tel:+306984588774">6984 588 774</a>.</p>
+    </form>`;
+}
+function summaryPairs() { const L = LINES[wz.line]; return [...L.s2, ...L.s3].filter(isAnswered).map(q => [q.short, [].concat(wz.answers[q.id]).join(', ')]); }
+function messageText() {
+  const L = LINES[wz.line], c = wz.contact, t = TIMES.find(x => x[0] === c.time);
+  return `Καλησπέρα κ. Μάρακα, είμαι ο/η ${c.name}. Έκανα αίτημα προσφοράς από το site για: ${L.label} (${summaryPairs().map(([k, v]) => `${k}: ${v}`).join(', ')}).${t ? ` Με βολεύει επικοινωνία ${t[1]}.` : ''} Ευχαριστώ!`;
+}
+function confirmHTML() {
+  const c = wz.contact, ch = CHANNELS.find(x => x[0] === c.channel)[1], t = TIMES.find(x => x[0] === c.time), first = c.name.trim().split(/\s+/)[0];
+  return `
+    <div>
+      <span class="pop inline-grid place-items-center w-16 h-16 rounded-full bg-gold text-night"><i data-lucide="check" class="w-8 h-8"></i></span>
+      <h3 class="wz-h mt-6 serif font-light text-[clamp(1.9rem,3.6vw,2.8rem)] leading-tight text-ivory" tabindex="-1">Το αίτημά σας έφτασε, ${esc(first)}.</h3>
+      <p class="mt-3 text-[16px] leading-relaxed text-ivory/80 max-w-xl">Θα σας απαντήσω ${ch}${t ? ' ' + t[1] : ''}, με σύγκριση προγραμμάτων μέσα σε 24 ώρες εργάσιμες.</p>
+    </div>
+    <div class="mt-8 rounded-2xl border border-white/10 p-5">
+      <p class="text-[12px] tracking-[.16em] uppercase font-semibold text-gold">Περιληψη αιτηματος</p>
+      <dl class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[14px]">
+        <div class="flex justify-between sm:block gap-4"><dt class="text-ivory/55">Κλάδος</dt><dd class="text-ivory font-medium">${LINES[wz.line].label}</dd></div>
+        ${summaryPairs().map(([k, v]) => `<div class="flex justify-between sm:block gap-4"><dt class="text-ivory/55">${k}</dt><dd class="text-ivory font-medium text-right sm:text-left tnum">${esc(v)}</dd></div>`).join('')}
+      </dl>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-2.5">
+      <button type="button" id="cf-viber" class="btn btn-gold w-full col-span-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Στείλτε το και στο Viber</button>
+      <a href="https://wa.me/306984588774?text=${encodeURIComponent(messageText())}" target="_blank" rel="noopener" class="btn btn-line w-full"><i data-lucide="message-square" class="w-4 h-4"></i>WhatsApp</a>
+      <a href="tel:+306984588774" class="btn btn-line w-full"><i data-lucide="phone" class="w-4 h-4"></i>Κλήση τώρα</a>
+    </div>
+    <p class="mt-5 text-[13px] text-ivory/60">Αν βιάζεστε, καλέστε με απευθείας. Αν δεν απαντήσω αμέσως, σας καλώ πίσω την ίδια μέρα.</p>
+    <button type="button" id="cf-new" class="mt-4 inline-flex items-center gap-2 min-h-[44px] text-[14px] font-medium text-gold"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>Νέο αίτημα για άλλον κλάδο</button>`;
+}
+function goStep(n, dir) { wz.step = n; renderWizard(dir); }
+function scrollToEl(el) {
+  if (window.__lenis) window.__lenis.scrollTo(el, { offset:-80, duration:1.4 });
+  else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block:'start' });
+}
+function startWizard(line, preset = {}) {
+  wz.line = line; wz.answers = { ...preset }; wz.done = false; wz.step = 2;
+  renderWizard(1, false);
+  scrollToEl($('prosfora'));
+  setTimeout(() => { const h = wzBody.querySelector('.wz-h'); if (h) h.focus({ preventScroll:true }); }, reduced ? 0 : 1400);
+}
+wzBody.addEventListener('click', e => {
+  const lineBtn = e.target.closest('[data-line]');
+  if (lineBtn) {
+    const k = lineBtn.dataset.line;
+    if (wz.line !== k) wz.answers = {};
+    wz.line = k;
+    wzBody.querySelectorAll('[data-line]').forEach(b => b.setAttribute('aria-pressed', b === lineBtn));
+    setTimeout(() => goStep(2, 1), 220);
+    return;
+  }
+  const opt = e.target.closest('[data-q]');
+  if (opt) {
+    const L = LINES[wz.line], q = [...L.s2, ...L.s3].find(x => x.id === opt.dataset.q), v = opt.dataset.v;
+    if (q.multi) {
+      const arr = wz.answers[q.id] || [];
+      wz.answers[q.id] = arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+      opt.setAttribute('aria-pressed', wz.answers[q.id].includes(v));
+    } else {
+      wz.answers[q.id] = v;
+      wzBody.querySelectorAll(`[data-q="${q.id}"]`).forEach(b => b.setAttribute('aria-pressed', b === opt));
+    }
+    const err = wzBody.querySelector(`[data-err="${q.id}"]`); if (err) err.classList.add('hidden');
+    if (wz.step === 2) setTimeout(() => goStep(3, 1), 240);
+    return;
+  }
+  const chip = e.target.closest('[data-chip]');
+  if (chip) {
+    const key = chip.dataset.chip, v = chip.dataset.v;
+    wz.contact[key] = (key === 'time' && wz.contact.time === v) ? '' : v;
+    wzBody.querySelectorAll(`[data-chip="${key}"]`).forEach(b => b.setAttribute('aria-checked', wz.contact[key] === b.dataset.v));
+    if (key === 'channel') { const o = $('email-opt'); if (o) o.textContent = v === 'Email' ? '(απαραίτητο)' : '(προαιρετικό)'; }
+    return;
+  }
+  if (e.target.closest('#cf-viber')) {
+    const text = messageText();
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Η περίληψη αντιγράφηκε. Επικολλήστε τη στη συνομιλία Viber.'), () => {});
+    setTimeout(() => { location.href = 'viber://chat?number=%2B306984588774'; }, 350);
+    return;
+  }
+  if (e.target.closest('#cf-new')) { wz.line = null; wz.answers = {}; wz.done = false; wz.step = 1; wz.contact = { ...wz.contact, note:'' }; renderWizard(-1); }
+});
+wzBody.addEventListener('input', e => {
+  const map = { 'f-name':'name', 'f-phone':'phone', 'f-email':'email', 'f-note':'note' };
+  if (map[e.target.id]) { wz.contact[map[e.target.id]] = e.target.value; if (e.target.getAttribute('aria-invalid') === 'true') validateContact(e.target.id); }
+});
+wzBody.addEventListener('change', e => { if (e.target.id === 'f-consent') { wz.contact.consent = e.target.checked; if (e.target.checked) $('e-consent').classList.add('hidden'); } });
+wzBody.addEventListener('focusout', e => { if (['f-name','f-phone','f-email'].includes(e.target.id) && e.target.value) validateContact(e.target.id); });
+wzBody.addEventListener('submit', e => { e.preventDefault(); submitWizard(); });
+const normPhone = p => p.replace(/[\s\-().]/g, '').replace(/^(\+30|0030)/, '');
+const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+function validateContact(only) {
+  const c = wz.contact;
+  const checks = {
+    'f-name': [c.name.trim().length >= 3, 'e-name'],
+    'f-phone': [/^69\d{8}$/.test(normPhone(c.phone)), 'e-phone'],
+    'f-email': [c.channel === 'Email' ? emailOk(c.email.trim()) : (!c.email.trim() || emailOk(c.email.trim())), 'e-email']
+  };
+  let firstBad = null;
+  Object.entries(checks).forEach(([id, [ok, err]]) => {
+    if (only && only !== id) return;
+    const el = $(id); if (!el) return;
+    el.setAttribute('aria-invalid', !ok);
+    $(err).classList.toggle('hidden', ok);
+    if (id === 'f-email' && !ok) $(err).textContent = (c.channel === 'Email' && !c.email.trim()) ? 'Γράψτε το email σας για να σας απαντήσω εκεί.' : 'Αυτό το email δεν φαίνεται σωστό.';
+    if (!ok && !firstBad) firstBad = el;
+  });
+  if (!only) { $('e-consent').classList.toggle('hidden', c.consent); if (!c.consent && !firstBad) firstBad = $('f-consent'); }
+  return firstBad;
+}
+async function submitWizard() {
+  const bad = validateContact(); if (bad) { bad.focus(); return; }
+  if (wzBody.querySelector('[name=botcheck]').checked) return;
+  wzNext.disabled = true; wzNext.innerHTML = 'Αποστολή…'; $('e-send').classList.add('hidden');
+  const c = wz.contact;
+  const payload = { subject:`Νέο αίτημα: ${LINES[wz.line].label} · ${c.name}`, from_name:'Site Γιώργου Μάρακα',
+    'Ονοματεπώνυμο':c.name, 'Κινητό':normPhone(c.phone), 'Email':c.email || '—', 'Κλάδος':LINES[wz.line].label,
+    ...Object.fromEntries(summaryPairs()), 'Επικοινωνία μέσω':c.channel, 'Ώρα':c.time || '—', 'Σημείωση':c.note || '—' };
+  try {
+    if (CONFIG.web3formsKey) {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body:JSON.stringify({ access_key:CONFIG.web3formsKey, ...payload }) });
+      const j = await r.json(); if (!j.success) throw new Error(j.message || 'send failed');
+    } else { console.info('[wizard] CONFIG.web3formsKey is empty: lead not sent. Payload:', payload); await new Promise(r => setTimeout(r, 600)); }
+    wz.done = true; renderWizard(1);
+  } catch (err) {
+    console.error(err); wzNext.disabled = false; wzNext.innerHTML = 'Στείλτε το αίτημα<i data-lucide="send" class="w-4 h-4"></i>'; lucide.createIcons(); $('e-send').classList.remove('hidden');
+  }
+}
+wzBack.addEventListener('click', () => { if (wz.step > 1) goStep(wz.step - 1, -1); });
+wzNext.addEventListener('click', () => {
+  if (wz.step === 3) {
+    const missing = LINES[wz.line].s3.filter(q => !isAnswered(q));
+    missing.forEach(q => wzBody.querySelector(`[data-err="${q.id}"]`).classList.remove('hidden'));
+    if (missing.length) { wzBody.querySelector(`[data-qblock="${missing[0].id}"] button`).focus(); return; }
+    goStep(4, 1);
+  } else if (wz.step === 4) submitWizard();
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-start]'); if (b) startWizard(b.dataset.start); });
+
+/* =====================================================================
+   GLOBAL UI
+   ===================================================================== */
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('is-hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('is-hidden'), 3400); }
+
+// Header: scrolled state + hide on scroll down, show on scroll up
+const header = $('site-header'); let lastY = 0;
+function onScroll() {
+  const y = scrollY;
+  header.classList.toggle('is-scrolled', y > 10);
+  header.classList.toggle('is-hidden', y > 500 && y > lastY && !menu.classList.contains('is-open'));
+  lastY = y;
+}
+const menuBtn = $('menu-btn'), menu = $('mobile-menu');
+function setMenu(open) {
+  menu.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
+  menuBtn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="w-[18px] h-[18px]"></i>`;
+  lucide.createIcons();
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+  if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
+}
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+
+// Anchor links → smooth scroll (Lenis when available)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const target = document.querySelector(id); if (!target) return;
+  e.preventDefault();
+  if (menu.classList.contains('is-open')) setMenu(false);
+  scrollToEl(target);
+});
+
+// Thumb bar hides while the wizard is visible
+const bar = $('thumb-bar');
+new IntersectionObserver(([en]) => bar.classList.toggle('is-hidden', en.isIntersecting), { threshold:0.1 }).observe($('prosfora'));
+
+// Signature
+const sig = $('signature');
+sig.querySelectorAll('path').forEach(p => sig.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+new IntersectionObserver(([en], o) => { if (en.isIntersecting) { sig.classList.add('is-in'); o.disconnect(); } }, { threshold:0.6 }).observe(sig);
+
+// Custom cursor + magnetic buttons (fine pointers only)
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+if (finePointer && !reduced && hasGSAP) {
+  const cur = $('cursor');
+  const xTo = gsap.quickTo(cur, 'x', { duration:.35, ease:'power3' }), yTo = gsap.quickTo(cur, 'y', { duration:.35, ease:'power3' });
+  addEventListener('mousemove', e => { cur.style.opacity = 1; xTo(e.clientX); yTo(e.clientY); });
+  document.addEventListener('mouseover', e => cur.classList.toggle('is-hover', !!e.target.closest('a,button,[data-cursor]')));
+  document.querySelectorAll('[data-magnetic]').forEach(el => {
+    const mx = gsap.quickTo(el, 'x', { duration:.6, ease:'elastic.out(1,.4)' }), my = gsap.quickTo(el, 'y', { duration:.6, ease:'elastic.out(1,.4)' });
+    el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .3); my((e.clientY - r.top - r.height / 2) * .3); });
+    el.addEventListener('mouseleave', () => { mx(0); my(0); });
+  });
+}
+
+/* =====================================================================
+   MOTION (GSAP + ScrollTrigger + SplitText + Lenis)
+   ===================================================================== */
+function hidePreloader() {
+  const pl = $('preloader'); if (!pl) return;
+  if (!hasGSAP || reduced) { pl.remove(); return; }
+  gsap.to(pl, { yPercent:-100, duration:1.1, ease:'expo.inOut', onComplete:() => pl.remove() });
+}
+
+function initMotion() {
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  if (!hasGSAP || reduced) { hidePreloader(); return; }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Smooth scroll
+  if (typeof Lenis !== 'undefined') {
+    const lenis = new Lenis({ lerp:0.09, smoothWheel:true });
+    window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Scroll progress
+  gsap.to('#progress', { scaleX:1, ease:'none', scrollTrigger:{ start:0, end:'max', scrub:true } });
+
+  // Hero intro (after preloader)
+  const heroSplit = SplitText.create('#hero-title', { type:'lines,words', mask:'lines' });
+  const intro = gsap.timeline({ delay:1.35 });
+  intro.add(hidePreloader, 0)
+       .from(heroSplit.lines, { yPercent:110, duration:1.3, ease:'expo.out', stagger:.09 }, .45)
+       .from('.hero-in', { y:24, opacity:0, duration:1.1, ease:'expo.out', stagger:.08 }, .75)
+       .from('#seal', { scale:.85, opacity:0, rotate:-25, duration:1.6, ease:'expo.out' }, .6);
+
+  // Hero parallax + seal tilt
+  gsap.to('#hero-ghost', { yPercent:-18, rotate:6, ease:'none', scrollTrigger:{ trigger:'#top', start:'top top', end:'bottom top', scrub:true } });
+  gsap.to('#seal', { yPercent:30, ease:'none', scrollTrigger:{ trigger:'#top', start:'top top', end:'bottom top', scrub:true } });
+  const seal = $('seal-mark');
+  if (finePointer) {
+    const rx = gsap.quickTo(seal, 'rotationY', { duration:.8, ease:'power3' }), ry = gsap.quickTo(seal, 'rotationX', { duration:.8, ease:'power3' });
+    gsap.set(seal, { transformPerspective:600 });
+    $('top').addEventListener('mousemove', e => { rx((e.clientX / innerWidth - .5) * 30); ry(-(e.clientY / innerHeight - .5) * 30); });
+  }
+
+  // Marquee driven by scroll velocity
+  const mq = gsap.to('#marquee', { xPercent:-50, duration:28, ease:'none', repeat:-1 });
+  ScrollTrigger.create({ onUpdate:self => { const v = self.getVelocity() / 250; gsap.to(mq, { timeScale: (self.direction || 1) * Math.max(1, Math.abs(v)), duration:.4, overwrite:true }); } });
+
+  // Manifesto: words light up as you scroll
+  const man = SplitText.create('#manifesto', { type:'words' });
+  gsap.fromTo(man.words, { opacity:.14 }, { opacity:1, stagger:.1, ease:'none', scrollTrigger:{ trigger:'#manifesto', start:'top 78%', end:'bottom 45%', scrub:true } });
+
+  // Display headings: masked line reveals
+  gsap.utils.toArray('h2.display').filter(h => h.id !== 'cta-title').forEach(h => {
+    const s = SplitText.create(h, { type:'lines', mask:'lines' });
+    gsap.from(s.lines, { yPercent:110, duration:1.2, ease:'expo.out', stagger:.08, scrollTrigger:{ trigger:h, start:'top 85%' } });
+  });
+  gsap.utils.toArray('.eyebrow').forEach(el => gsap.from(el, { opacity:0, x:-16, duration:1, ease:'expo.out', scrollTrigger:{ trigger:el, start:'top 90%' } }));
+
+  // Final CTA: giant title chars
+  const cta = SplitText.create('#cta-title', { type:'chars', mask:'chars' });
+  gsap.from(cta.chars, { yPercent:110, duration:1.3, ease:'expo.out', stagger:.035, scrollTrigger:{ trigger:'#cta-title', start:'top 85%' } });
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    // Coverage: pin + step through chapters
+    const list = $('chapters'); list.classList.add('is-pinned');
+    const n = CHAPTERS.length;
+    const st = ScrollTrigger.create({
+      trigger:'#layers', start:'top top', end:() => '+=' + innerHeight * (n - 1) * .9, pin:true, scrub:true,
+      snap:{ snapTo:1 / (n - 1), duration:{ min:.2, max:.6 }, ease:'power2.inOut' },
+      onUpdate:self => {
+        const i = Math.min(n - 1, Math.round(self.progress * (n - 1)));
+        if (i !== +list.dataset.cur) { list.dataset.cur = i; setChapter(i); }
+        gsap.set('#layer-bar', { scaleX:self.progress });
+      }
+    });
+    // Horizontal process track
+    const track = $('h-track');
+    const hTween = gsap.to(track, { x:() => -(track.scrollWidth - innerWidth), ease:'none',
+      scrollTrigger:{ trigger:'#h-wrap', start:'top top', end:() => '+=' + (track.scrollWidth - innerWidth), pin:true, scrub:1, invalidateOnRefresh:true } });
+    gsap.utils.toArray('#h-track > *').forEach(card => gsap.from(card, { opacity:.25, scale:.94, ease:'none',
+      scrollTrigger:{ trigger:card, containerAnimation:hTween, start:'left 95%', end:'left 55%', scrub:true } }));
+    return () => { list.classList.remove('is-pinned'); setChapter(0); st.kill(); };
+  });
+  mm.add('(max-width: 1023px)', () => {
+    gsap.utils.toArray('.chapter, #h-track > *').forEach(el => gsap.from(el, { y:40, opacity:0, duration:1, ease:'expo.out', scrollTrigger:{ trigger:el, start:'top 88%' } }));
+  });
+
+  // Claims line draws with scroll
+  gsap.fromTo('#claims-line', { scaleY:0 }, { scaleY:1, ease:'none', scrollTrigger:{ trigger:'#apozimioseis ol', start:'top 70%', end:'bottom 70%', scrub:true } });
+  gsap.utils.toArray('.claim').forEach(el => gsap.from(el, { y:50, opacity:0, duration:1.1, ease:'expo.out', scrollTrigger:{ trigger:el, start:'top 85%' } }));
+
+  // Counters
+  gsap.utils.toArray('[data-count]').forEach(el => {
+    const end = +el.dataset.count, from = end > 100 ? end - 60 : 0, obj = { v:from };
+    el.textContent = from;
+    gsap.to(obj, { v:end, duration:2, ease:'expo.out', scrollTrigger:{ trigger:el, start:'top 85%' }, onUpdate:() => el.textContent = Math.round(obj.v) });
+  });
+  gsap.from('.stat', { opacity:0, y:30, duration:1, ease:'expo.out', stagger:.1, scrollTrigger:{ trigger:'.stat', start:'top 85%' } });
+
+  // Advisor portrait parallax + reviews
+  gsap.from('#portrait', { clipPath:'inset(100% 0 0 0 round 999px 999px 28px 28px)', duration:1.6, ease:'expo.inOut', scrollTrigger:{ trigger:'#portrait', start:'top 80%' } });
+  gsap.fromTo('#portrait .photo', { yPercent:-6 }, { yPercent:6, ease:'none', scrollTrigger:{ trigger:'#portrait', start:'top bottom', end:'bottom top', scrub:true } });
+  gsap.from('.review', { y:60, opacity:0, duration:1.1, ease:'expo.out', stagger:.12, scrollTrigger:{ trigger:'#reviews', start:'top 85%' } });
+
+  // Re-measure after fonts/images settle
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+/* ---------- Boot ---------- */
+renderWizard(1, false);
+lucide.createIcons();
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(initMotion).catch(() => { hidePreloader(); addEventListener('scroll', onScroll, { passive:true }); });
+</script>
+</body>
+</html>
