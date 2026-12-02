@@ -335,7 +335,6 @@
       </div>
     </div>
   </div>
-  <p class="max-w-site mx-auto px-5 sm:px-8 pb-10 lg:-mt-14 relative text-[12px] text-mute">Τα σενάρια είναι ενδεικτικά. Ποσά, όρια και όροι διαφέρουν ανά εταιρεία και πρόγραμμα.</p>
 </section>
 
 <!-- ============ 05 · HOW I WORK (horizontal) ============ -->
@@ -701,22 +700,22 @@ $('year').textContent = new Date().getFullYear();
 const CHAPTERS = [
   { id:'ygeia', label:'Υγεια', title:'Υγεία', lead:'Ιδιωτική ασφάλιση υγείας, νοσοκομειακή και εξωνοσοκομειακή.',
     covered:['Νοσηλεία σε ιδιωτικό νοσοκομείο: δωμάτιο, χειρουργείο, ΜΕΘ','Αμοιβές χειρουργών, έως το όριο του προγράμματος','Γιατροί και εξετάσεις, στα εξωνοσοκομειακά προγράμματα'],
-    stat:'5.300 €', statNote:'κατέβαλε η εταιρεία σε νοσηλεία 6.800 €, με απαλλαγή 1.500 €', cta:'Προσφορά υγείας' },
+    cta:'Προσφορά υγείας' },
   { id:'zoi', label:'Ζωη', title:'Ζωή', lead:'Κεφάλαιο για την οικογένεια ή για την εξόφληση ενός δανείου.',
     covered:['Κεφάλαιο στους δικαιούχους σε περίπτωση θανάτου','Μόνιμη ολική ανικανότητα, ως πρόσθετη κάλυψη','Εφάπαξ ποσό σε διάγνωση σοβαρής ασθένειας'],
-    stat:'150.000 €', statNote:'κεφάλαιο για 20 χρόνια: εξοφλεί στεγαστικό 120.000 € και αφήνει 30.000 €', cta:'Προσφορά ζωής' },
+    cta:'Προσφορά ζωής' },
   { id:'syntaxi', label:'Συνταξη', title:'Σύνταξη & Αποταμίευση', lead:'Μηνιαίο πρόγραμμα με στόχο, εγγυημένο ή επενδυτικό.',
     covered:['Μηνιαίες ή εφάπαξ καταβολές','Επιλογή εγγυημένου κεφαλαίου ή επενδυτικού προγράμματος','Εφάπαξ ποσό ή μηνιαία σύνταξη στη λήξη'],
-    stat:'45.000 €', statNote:'καταβολές με 150 € τον μήνα για 25 χρόνια. Οι επενδυτικές αποδόσεις δεν είναι εγγυημένες', cta:'Σχεδιάστε το πρόγραμμα' },
+    cta:'Σχεδιάστε το πρόγραμμα' },
   { id:'oxima', label:'Οχημα', title:'Όχημα', lead:'Από τη βασική αστική ευθύνη μέχρι την πλήρη (μικτή) κάλυψη.',
     covered:['Αστική ευθύνη προς τρίτους (υποχρεωτική)','Οδική βοήθεια, θραύση κρυστάλλων','Πυρκαγιά, κλοπή, φυσικά φαινόμενα, ίδιες ζημιές'],
-    stat:'240 €', statNote:'πλήρωσε ο ασφαλισμένος για ζημιά από χαλάζι 2.400 €, με απαλλαγή 10%', cta:'Προσφορά οχήματος' },
+    cta:'Προσφορά οχήματος' },
   { id:'katoikia', label:'Κατοικια', title:'Κατοικία', lead:'Κτίριο, περιεχόμενο και ευθύνη προς γείτονες.',
     covered:['Πυρκαγιά, σεισμός (ως πρόσθετη), θραύση σωληνώσεων','Κλοπή και διάρρηξη περιεχομένου','Αστική ευθύνη προς γείτονες και τρίτους'],
-    stat:'3.100 €', statNote:'ζημιά από σπασμένο σωλήνα, σε εσάς και στον κάτω όροφο. Καλύφθηκαν και οι δύο', cta:'Προσφορά κατοικίας' },
+    cta:'Προσφορά κατοικίας' },
   { id:'epixeirisi', label:'Επιχειρηση', title:'Επιχείρηση', lead:'Επαγγελματική ευθύνη, περιουσία, πιστώσεις, ομαδικά προσωπικού.',
     covered:['Επαγγελματική Αστική Ευθύνη για λάθος ή παράλειψη','Περιουσία, εξοπλισμός και διακοπή εργασιών','Ασφάλεια πιστώσεων και ομαδικά προγράμματα'],
-    stat:'36.000 €', statNote:'αποζημίωση σε χονδρέμπορο για απλήρωτα τιμολόγια 40.000 €, με κάλυψη 90%', cta:'Προσφορά για την επιχείρηση' }
+    cta:'Προσφορά για την επιχείρηση' }
 ];
 $('chapters').innerHTML = CHAPTERS.map((c, i) => `
   <article class="chapter rounded-[24px] lg:rounded-none border border-line lg:border-0 bg-ivory lg:bg-transparent p-6 sm:p-8 lg:p-0 ${i === 0 ? 'is-active' : ''}" data-i="${i}" aria-labelledby="ch-${c.id}">
@@ -724,13 +723,7 @@ $('chapters').innerHTML = CHAPTERS.map((c, i) => `
     <h3 id="ch-${c.id}" class="serif font-light text-[clamp(2.2rem,4vw,3.6rem)] leading-[1] tracking-tight text-night mt-2">${c.title}</h3>
     <p class="mt-4 text-[17px] leading-relaxed text-mute max-w-lg">${c.lead}</p>
     <ul class="mt-6 space-y-2.5 text-[15px] text-ink/85">${c.covered.map(t => `<li class="flex gap-3"><i data-lucide="check" class="w-[18px] h-[18px] text-sage shrink-0 mt-0.5"></i><span>${t}</span></li>`).join('')}</ul>
-    <div class="mt-7 flex flex-wrap items-end gap-x-8 gap-y-5">
-      <div class="max-w-[20rem]">
-        <p class="serif font-light text-[40px] leading-none text-navy tnum">${c.stat}</p>
-        <p class="mt-2 text-[13px] leading-snug text-mute tnum">${c.statNote}</p>
-      </div>
-      <button type="button" class="btn btn-navy !min-h-[48px]" data-start="${c.id}" data-cursor>${c.cta}<i data-lucide="arrow-right" class="w-4 h-4"></i></button>
-    </div>
+    <button type="button" class="btn btn-navy !min-h-[48px] mt-8" data-start="${c.id}" data-cursor>${c.cta}<i data-lucide="arrow-right" class="w-4 h-4"></i></button>
   </article>`).join('');
 
 (() => {
